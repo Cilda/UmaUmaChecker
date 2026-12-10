@@ -2,6 +2,8 @@
 
 #include <string>
 #include "Capture/CaptureMode.h"
+#include "Config/RecognizerConfig.h"
+#include "Config/SkillImageCombinerConfig.h"
 
 class Config
 {
@@ -40,5 +42,7 @@ public:
 	std::wstring TesseractLanguage;
 	bool EnabledAutoStartOnStartup;
 	bool AlwaysOnTop;
+	RecognizerConfig Recognizer;
+	SkillImageCombinerConfig SkillImageCombiner;
 };
 

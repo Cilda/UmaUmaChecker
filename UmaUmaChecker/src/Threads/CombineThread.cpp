@@ -21,7 +21,7 @@ CombineThread::~CombineThread()
 
 void* CombineThread::Entry()
 {
-	SkillImageCombiner combiner;
+	SkillImageCombiner combiner(Config::GetInstance()->SkillImageCombiner);
 	std::once_flag once, once2;
 
 	while (!TestDestroy()) {

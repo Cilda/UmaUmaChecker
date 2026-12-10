@@ -24,8 +24,17 @@ public:
 
 	Color BarColorMin;
 	Color BarColorMax;
+	Color TemplateBackgroundColor;
 
 	Coord SkillListStartCoord;
+	double SkillListWidthRatio;
+	double SkillListHeightRatio;
+	double SkillListRightEdgeRatio;
+	int MinimumTemplateBandHeight;
+	double RecognitionRegionHeightRatio;
+	Coord ScrollbarCropStartCoord;
+	double ScrollbarCropWidthRatio;
+	double ScrollbarCropHeightRatio;
 
 	double SkillDetectThreshold;
 };

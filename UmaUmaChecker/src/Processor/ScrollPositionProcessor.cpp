@@ -5,10 +5,9 @@
 #include <opencv2/opencv.hpp>
 
 
-Point<double> ScrollPositionProcessor::Start(0.967, 0.4519);
-Point<double> ScrollPositionProcessor::End(0.967, 1.0 - 0.08);
-
-ScrollPositionProcessor::ScrollPositionProcessor(const cv::Mat& img) : valid(false)
+ScrollPositionProcessor::ScrollPositionProcessor(const cv::Mat& img, const SkillImageCombinerConfig& config) :
+	config(config),
+	valid(false)
 {
 	DetectScrollbar(img);
 	//InitScrollInfo(img);
@@ -79,8 +78,8 @@ void ScrollPositionProcessor::DetectScrollbar(const cv::Mat& img)
 
 std::vector<Point<int>> ScrollPositionProcessor::GetMargin(const cv::Mat& img)
 {
-	auto start = Point<int>(img.size().width * Start.x(), img.size().height * Start.y());
-	auto end = Point<int>(img.size().width * End.x(), img.size().height * End.y());
+	auto start = Point<int>(img.size().width * config.ScrollbarScanLineStart.x, img.size().height * config.ScrollbarScanLineStart.y);
+	auto end = Point<int>(img.size().width * config.ScrollbarScanLineEnd.x, img.size().height * config.ScrollbarScanLineEnd.y);
 
 	std::once_flag once_start;
 	Point<int> pos_start(start.x(), 0);
@@ -89,8 +88,8 @@ std::vector<Point<int>> ScrollPositionProcessor::GetMargin(const cv::Mat& img)
 
 	for (int y = start.y(); y < end.y(); y++) {
 		auto& c = img.at<cv::Vec3b>(y, start.x());
-		if (c[0] >= 140 && c[1] >= 121 && c[2] >= 123 &&
-			c[0] <= 217 && c[1] <= 210 && c[2] <= 211) {
+		if (c[0] >= config.ScrollColorMin.b && c[1] >= config.ScrollColorMin.g && c[2] >= config.ScrollColorMin.r &&
+			c[0] <= config.ScrollColorMax.b && c[1] <= config.ScrollColorMax.g && c[2] <= config.ScrollColorMax.r) {
 			std::call_once(once_start, [&] {
 				pos_start.y(y);
 			});
@@ -116,8 +115,8 @@ std::vector<Point<int>> ScrollPositionProcessor::GetScrollBar(const cv::Mat& img
 	for (int y = start.y(); y <= end.y(); y++) {
 		auto& c = img.at<cv::Vec3b>(y, start.x());
 
-		if (c[0] >= 140 && c[1] >= 121 && c[2] >= 123 &&
-			c[0] <= 210 && c[1] <= 210 && c[2] <= 210) {
+		if (c[0] >= config.BarColorMin.b && c[1] >= config.BarColorMin.g && c[2] >= config.BarColorMin.r &&
+			c[0] <= config.BarColorMax.b && c[1] <= config.BarColorMax.g && c[2] <= config.BarColorMax.r) {
 			std::call_once(once, [&] {
 				pos_start.y(y);
 			});
