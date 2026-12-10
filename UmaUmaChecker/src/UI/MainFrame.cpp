@@ -790,14 +790,8 @@ void MainFrame::ChangeTheme()
 
 void MainFrame::SetTrainingCharaComboBox()
 {
-	for (const auto& group : umaMgr->GetCharacterGroups()) {
-		const int groupIndex = m_comboBoxUma->Append(std::wstring(L"☆") + group.Name);
-		if (groupIndex != wxNOT_FOUND) {
-			m_comboBoxUma->EnableItem(static_cast<unsigned int>(groupIndex), false);
-		}
-		for (const auto& character : group.Roots) {
-			m_comboBoxUma->Append(GetTrainingCharacterDisplayName(character->Name));
-		}
+	for (const auto& character : umaMgr->GetCharacters()) {
+		m_comboBoxUma->Append(GetTrainingCharacterDisplayName(character->Name));
 	}
 }
 
