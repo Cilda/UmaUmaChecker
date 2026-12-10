@@ -18,7 +18,7 @@
 #include "winrt_capture.h"
 #include "version.h"
 
-SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWrapper<wxDialog>(parent, wxID_ANY, _("Setting"), wxDefaultPosition, wxSize(500, -1), wxDEFAULT_DIALOG_STYLE)
+SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWrapper<wxDialog>(parent, wxID_ANY, _("Settings"), wxDefaultPosition, wxSize(500, -1), wxDEFAULT_DIALOG_STYLE)
 {
 	this->bUpdated = false;
 	this->UpdatedCount = 0;
@@ -34,7 +34,7 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 	{
 		wxStaticBoxSizer* sizeS1 = new wxStaticBoxSizer(new ThemedWrapper<wxStaticBox>(this, wxID_ANY, _("General")), wxVERTICAL);
 		{
-			wxFlexGridSizer* gridSizer = new wxFlexGridSizer(5, 2, 3, 0);
+			wxFlexGridSizer* gridSizer = new wxFlexGridSizer(6, 2, 3, 0);
 			{
 				// 更新
 				m_staticTextUpdate = new ThemedWrapper<wxStaticText>(sizeS1->GetStaticBox(), wxID_ANY, _("Update Event Data"));
@@ -75,7 +75,7 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 				*/
 
 				// 表示行数
-				m_staticTextMaxLine = new ThemedWrapper<wxStaticText>(sizeS1->GetStaticBox(), wxID_ANY, _("Max number of effect line"));
+				m_staticTextMaxLine = new ThemedWrapper<wxStaticText>(sizeS1->GetStaticBox(), wxID_ANY, _("Maximum number of effect lines"));
 				m_spinCtrlMaxLine = new ThemedWrapper<wxSpinCtrl>(sizeS1->GetStaticBox(), wxID_ANY);
 				m_spinCtrlMaxLine->SetRange(2, 10);
 				gridSizer->Add(m_staticTextMaxLine, 0, wxRIGHT | wxALIGN_CENTER_VERTICAL, 5);
@@ -88,6 +88,12 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 				m_comboTheme->AppendString(_("Dark"));
 				gridSizer->Add(themeText, 0, wxRIGHT | wxALIGN_CENTER_VERTICAL, 5);
 				gridSizer->Add(m_comboTheme, 0);
+
+				gridSizer->Add(new ThemedWrapper<wxStaticText>(sizeS1->GetStaticBox(), wxID_ANY, _("Character name display order")), 0, wxRIGHT | wxALIGN_CENTER_VERTICAL, 5);
+				m_comboCharacterNameOrder = new ThemedComboBoxWrapper<wxComboBox>(sizeS1->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
+				m_comboCharacterNameOrder->AppendString(_("[Title] Character name"));
+				m_comboCharacterNameOrder->AppendString(_("Character name [Title]"));
+				gridSizer->Add(m_comboCharacterNameOrder, 0);
 
 				gridSizer->Add(new ThemedWrapper<wxStaticText>(sizeS1->GetStaticBox(), wxID_ANY, _("Language")));
 				m_comboLanguage = new ThemedComboBoxWrapper<wxComboBox>(sizeS1->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
@@ -103,7 +109,7 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 			}
 
 			// 選択肢表示チェック
-			m_checkBoxHideOption = new ThemedWrapper<wxCheckBox>(sizeS1->GetStaticBox(), wxID_ANY, _("Hide \"no choise\" event"));
+			m_checkBoxHideOption = new ThemedWrapper<wxCheckBox>(sizeS1->GetStaticBox(), wxID_ANY, _("Hide events with no choices"));
 			sizeS1->Add(m_checkBoxHideOption, 0, wxLEFT | wxBOTTOM, 5);
 
 			// ステータス表示
@@ -111,21 +117,21 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 			sizeS1->Add(m_checkBoxShowStatusBar, 0, wxLEFT | wxBOTTOM, 5);
 
 			// 更新確認
-			m_checkBoxCheckUpdate = new ThemedWrapper<wxCheckBox>(sizeS1->GetStaticBox(), wxID_ANY, _("Notice on startup if there is available update"));
+			m_checkBoxCheckUpdate = new ThemedWrapper<wxCheckBox>(sizeS1->GetStaticBox(), wxID_ANY, _("Notify on startup when an update is available"));
 			sizeS1->Add(m_checkBoxCheckUpdate, 0, wxLEFT | wxBOTTOM, 5);
 
-			m_checkBoxEnableAutoStart = new ThemedWrapper<wxCheckBox>(sizeS1->GetStaticBox(), wxID_ANY, _("Enable auto start on startup"));
+			m_checkBoxEnableAutoStart = new ThemedWrapper<wxCheckBox>(sizeS1->GetStaticBox(), wxID_ANY, _("Start automatically on launch"));
 			sizeS1->Add(m_checkBoxEnableAutoStart, 0, wxLEFT | wxBOTTOM, 5);
 
 			sizeParent->Add(sizeS1, 0, wxEXPAND | wxTOP | wxLEFT | wxRIGHT, 5);
 		}
 
 		// OCR設定
-		wxStaticBoxSizer* sizeSystem = new wxStaticBoxSizer(new ThemedWrapper<wxStaticBox>(this, wxID_ANY, _("OCR Setting")), wxVERTICAL);
+		wxStaticBoxSizer* sizeSystem = new wxStaticBoxSizer(new ThemedWrapper<wxStaticBox>(this, wxID_ANY, _("OCR Settings")), wxVERTICAL);
 		{
 			wxFlexGridSizer* gridSizer = new wxFlexGridSizer(1, 2, 3, 0);
 			{
-				wxStaticText* Static = new ThemedWrapper<wxStaticText>(sizeSystem->GetStaticBox(), wxID_ANY, _("Number of OCR"));
+				wxStaticText* Static = new ThemedWrapper<wxStaticText>(sizeSystem->GetStaticBox(), wxID_ANY, _("Number of OCR instances"));
 				gridSizer->Add(Static, 0, wxRIGHT | wxALIGN_CENTER_VERTICAL, 5);
 
 				wxBoxSizer* s = new wxBoxSizer(wxHORIZONTAL);
@@ -134,11 +140,11 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 					for (int i = 1; i <= 10; i++) m_comboOcrPoolSize->AppendString(wxString::Format(wxT("%d"), i));
 					s->Add(m_comboOcrPoolSize, 0);
 
-					s->Add(new ThemedWrapper<wxStaticText>(sizeSystem->GetStaticBox(), wxID_ANY, _("*Need to restart application.")), 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
+					s->Add(new ThemedWrapper<wxStaticText>(sizeSystem->GetStaticBox(), wxID_ANY, _("*The application must be restarted.")), 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 				}
 				gridSizer->Add(s);
 				sizeSystem->Add(gridSizer, 1, wxALL, 5);
-				sizeSystem->Add(new ThemedWrapper<wxStaticText>(sizeSystem->GetStaticBox(), wxID_ANY, _("Increase the value then CPU usage and Memory increase.\nDecrease the value then CPU usage and Memory decrease but be slowly recognize event.")), 0, wxLEFT | wxRIGHT | wxBOTTOM, 5);
+				sizeSystem->Add(new ThemedWrapper<wxStaticText>(sizeSystem->GetStaticBox(), wxID_ANY, _("Increasing this value increases CPU and memory usage.\nDecreasing it reduces CPU and memory usage but slows event recognition.")), 0, wxLEFT | wxRIGHT | wxBOTTOM, 5);
 			}
 
 			wxBoxSizer* s2 = new wxBoxSizer(wxHORIZONTAL);
@@ -148,7 +154,7 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 
 				m_comboCaptureMode = new ThemedComboBoxWrapper<wxComboBox>(sizeSystem->GetStaticBox(), wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, nullptr, wxCB_READONLY);
 				m_comboCaptureMode->AppendString(_("BitBlt"));
-				if (winrt_capture_is_supported()) m_comboCaptureMode->AppendString(_("Windows 10 (above 1903)"));
+				if (winrt_capture_is_supported()) m_comboCaptureMode->AppendString(_("Windows 10 (version 1903 or later)"));
 				s2->Add(m_comboCaptureMode);
 
 				sizeSystem->Add(s2, 1, wxALL, 5);
@@ -192,8 +198,8 @@ SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWra
 		// 高度な機能
 		wxStaticBoxSizer* sizeS3 = new wxStaticBoxSizer(new ThemedWrapper<wxStaticBox>(this, wxID_ANY, _("Debug Mode")), wxVERTICAL);
 		{
-			m_checkDebugEnable = new ThemedWrapper<wxCheckBox>(sizeS3->GetStaticBox(), wxID_ANY, _("Write debug log in output.log"));
-			m_checkSaveScreenShot = new ThemedWrapper<wxCheckBox>(sizeS3->GetStaticBox(), wxID_ANY, _("Capture screen if event is not recognized"));
+			m_checkDebugEnable = new ThemedWrapper<wxCheckBox>(sizeS3->GetStaticBox(), wxID_ANY, _("Write the debug log to output.log"));
+			m_checkSaveScreenShot = new ThemedWrapper<wxCheckBox>(sizeS3->GetStaticBox(), wxID_ANY, _("Capture the screen if an event is not recognized"));
 
 			sizeS3->Add(m_checkDebugEnable, 0, wxALL, 5);
 			sizeS3->Add(m_checkSaveScreenShot, 0, wxALL, 5);
@@ -243,6 +249,7 @@ void SettingDialog::OnInitDialog(wxInitDialogEvent& event)
 	m_comboFontList->SetStringSelection(config->FontName);
 	m_comboFontSizeList->SetValue(wxString::Format(wxT("%d"), config->FontSize));
 	m_comboCaptureMode->SetSelection((int)config->CaptureMode);
+	m_comboCharacterNameOrder->SetSelection(config->CharacterNameAfterAlias ? 1 : 0);
 	if (config->Language == L"System") m_comboLanguage->SetSelection(0);
 	else {
 		auto locales = wxTranslations::Get()->GetAvailableTranslations(wxT("UmaUmaChecker"));
@@ -262,12 +269,12 @@ void SettingDialog::OnClickUpdate(wxCommandEvent& event)
 	}
 
 	bUpdated = false;
-	wxMessageBox(_("No available update."), _("UmaUmaChecker"), wxICON_INFORMATION);
+	wxMessageBox(_("No updates are available."), _("UmaUmaChecker"), wxICON_INFORMATION);
 }
 
 void SettingDialog::OnClickBrowse(wxCommandEvent& event)
 {
-	wxDirDialog* dlg = new wxDirDialog(this, _("Select screenshot save location"), wxT(""), wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST);
+	wxDirDialog* dlg = new wxDirDialog(this, _("Select the screenshot save location"), wxT(""), wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST);
 	if (dlg->ShowModal() == wxID_OK) {
 		m_textCtrlScreenShotPath->SetValue(dlg->GetPath());
 	}
@@ -288,6 +295,7 @@ void SettingDialog::OnClickOkButton(wxCommandEvent& event)
 	config->EnableCheckUpdate = m_checkBoxCheckUpdate->IsChecked();
 	m_comboOcrPoolSize->GetStringSelection().ToInt(&config->OcrPoolSize);
 	config->Theme = m_comboTheme->GetSelection();
+	config->CharacterNameAfterAlias = m_comboCharacterNameOrder->GetSelection() == 1;
 	config->CaptureMode = (CaptureMode)m_comboCaptureMode->GetSelection();
 	if (m_comboLanguage->GetSelection() == 0) config->Language = L"System";
 	else {
@@ -306,5 +314,5 @@ void SettingDialog::OnClickFontSelect(wxCommandEvent& event)
 
 void SettingDialog::OnSelectedLanguage(wxCommandEvent& event)
 {
-	wxMessageBox(_("Apply after restart."), app_name);
+	wxMessageBox(_("Changes will take effect after restarting."), app_name);
 }

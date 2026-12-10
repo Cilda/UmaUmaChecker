@@ -13,6 +13,18 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="ソース ファイル\UI\Controls">
+      <UniqueIdentifier>{EAFA0D4C-5377-4F19-9B83-2D5E5F34DA7A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\UI\Controls">
+      <UniqueIdentifier>{88FBA21C-6D8C-463E-A2DC-482EB45812C4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\UI\Dialogs">
+      <UniqueIdentifier>{93EE1400-AD64-493A-82BC-35B6AC4EA52D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\UI\Dialogs">
+      <UniqueIdentifier>{D340FC58-950D-412D-B7B5-7646297374A5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Config\Config.cpp">
@@ -36,17 +48,17 @@
     <ClCompile Include="src\UI\MainFrame.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\SettingDialog.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\UI\Dialogs\SettingDialog.cpp">
+      <Filter>ソース ファイル\UI\Dialogs</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\wxTextPopupCtrl.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\UI\Controls\wxTextPopupCtrl.cpp">
+      <Filter>ソース ファイル\UI\Controls</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\wxUmaTextCtrl.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\UI\Controls\wxUmaTextCtrl.cpp">
+      <Filter>ソース ファイル\UI\Controls</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\AboutDialog.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\UI\Dialogs\AboutDialog.cpp">
+      <Filter>ソース ファイル\UI\Dialogs</Filter>
     </ClCompile>
     <ClCompile Include="src\UI\PreviewFrame.cpp">
       <Filter>ソース ファイル</Filter>
@@ -57,14 +69,14 @@
     <ClCompile Include="src\UI\DebugFrame.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\wxComboBoxPopup.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\UI\Controls\wxComboBoxPopup.cpp">
+      <Filter>ソース ファイル\UI\Controls</Filter>
     </ClCompile>
     <ClCompile Include="src\UI\GrandLiveMusicListFrame.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\CheckUpdateDialog.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\UI\Dialogs\CheckUpdateDialog.cpp">
+      <Filter>ソース ファイル\UI\Dialogs</Filter>
     </ClCompile>
     <ClCompile Include="src\Update\UpdateManager.cpp">
       <Filter>ソース ファイル</Filter>
@@ -84,8 +96,11 @@
     <ClCompile Include="src\UI\Theme\ThemeWrapper.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\FontComboBox.cpp">
-      <Filter>ソース ファイル</Filter>
+    <ClCompile Include="src\UI\Controls\FontComboBox.cpp">
+      <Filter>ソース ファイル\UI\Controls</Filter>
+    </ClCompile>
+    <ClCompile Include="src\UI\Controls\DisabledComboBox.cpp">
+      <Filter>ソース ファイル\UI\Controls</Filter>
     </ClCompile>
     <ClCompile Include="src\Data\EventData.cpp">
       <Filter>ソース ファイル</Filter>
@@ -167,17 +182,17 @@
     <ClInclude Include="src\UI\MainFrame.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="src\UI\SettingDialog.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\UI\Dialogs\SettingDialog.h">
+      <Filter>ヘッダー ファイル\UI\Dialogs</Filter>
     </ClInclude>
-    <ClInclude Include="src\UI\wxTextPopupCtrl.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\UI\Controls\wxTextPopupCtrl.h">
+      <Filter>ヘッダー ファイル\UI\Controls</Filter>
     </ClInclude>
-    <ClInclude Include="src\UI\wxUmaTextCtrl.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\UI\Controls\wxUmaTextCtrl.h">
+      <Filter>ヘッダー ファイル\UI\Controls</Filter>
     </ClInclude>
-    <ClInclude Include="src\UI\AboutDialog.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\UI\Dialogs\AboutDialog.h">
+      <Filter>ヘッダー ファイル\UI\Dialogs</Filter>
     </ClInclude>
     <ClInclude Include="src\version.h">
       <Filter>ヘッダー ファイル</Filter>
@@ -191,14 +206,14 @@
     <ClInclude Include="src\UI\DebugFrame.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="src\UI\wxComboBoxPopup.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\UI\Controls\wxComboBoxPopup.h">
+      <Filter>ヘッダー ファイル\UI\Controls</Filter>
     </ClInclude>
     <ClInclude Include="src\UI\GrandLiveMusicListFrame.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="src\UI\CheckUpdateDialog.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\UI\Dialogs\CheckUpdateDialog.h">
+      <Filter>ヘッダー ファイル\UI\Dialogs</Filter>
     </ClInclude>
     <ClInclude Include="src\Update\UpdateManager.h">
       <Filter>ヘッダー ファイル</Filter>
@@ -221,8 +236,11 @@
     <ClInclude Include="src\UI\Theme\ThemeManager.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="src\UI\FontComboBox.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="src\UI\Controls\FontComboBox.h">
+      <Filter>ヘッダー ファイル\UI\Controls</Filter>
+    </ClInclude>
+    <ClInclude Include="src\UI\Controls\DisabledComboBox.h">
+      <Filter>ヘッダー ファイル\UI\Controls</Filter>
     </ClInclude>
     <ClInclude Include="src\Data\EventData.h">
       <Filter>ヘッダー ファイル</Filter>

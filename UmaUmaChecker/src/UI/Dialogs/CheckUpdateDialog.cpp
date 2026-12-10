@@ -27,7 +27,7 @@ CheckUpdateDialog::CheckUpdateDialog(wxWindow* parent, UpdateManager::VersionInf
 			wxHtmlWindow* html = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(500, 300), wxHW_SCROLLBAR_AUTO | wxSUNKEN_BORDER);
 			wxString content;
 
-			content << wxString::Format(_("<h1>Available update %s</h1><h2>Update history</h2>"), version->title);
+			content << wxString::Format(_("<h1>Update %s is available</h1><h2>Update history</h2>"), version->title);
 			content << version->content;
 
 			html->SetPage(content);

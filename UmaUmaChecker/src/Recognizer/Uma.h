@@ -39,6 +39,9 @@ public:
 	const std::vector<std::shared_ptr<EventRoot>>& GetCharacters() const {
 		return EventLib.CharaEvent.GetRoots();
 	}
+	const std::vector<EventData::RootGroup>& GetCharacterGroups() const {
+		return EventLib.CharaEvent.GetGroups();
+	}
 
 	std::shared_ptr<EventSource> DetectEvent(const cv::Mat& srcImg, uint64* pHash = nullptr, std::vector<std::wstring>* pEvents = nullptr, bool* bScaned = nullptr);
 	std::shared_ptr<EventSource> AdjustRandomEvent(std::shared_ptr<EventSource> event, const cv::Mat& image);

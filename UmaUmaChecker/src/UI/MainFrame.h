@@ -23,9 +23,10 @@
 #include <wx/statbox.h>
 #include <wx/frame.h>
 
-#include "wxTextPopupCtrl.h"
-#include "wxUmaTextCtrl.h"
-#include "wxComboBoxPopup.h"
+#include "UI/Controls/wxTextPopupCtrl.h"
+#include "UI/Controls/wxUmaTextCtrl.h"
+#include "UI/Controls/wxComboBoxPopup.h"
+#include "UI/Controls/DisabledComboBox.h"
 #include "UI/Theme/ThemeWrapper.h"
 //#include "Recognizer/CombineImage.h"
 #include "Threads/CombineThread.h"
@@ -80,6 +81,8 @@ private:
 
 	void ChangeTheme();
 	void SetTrainingCharaComboBox();
+	std::wstring GetTrainingCharacterDisplayName(const std::wstring& name) const;
+	std::wstring GetTrainingCharacterName(const std::wstring& displayName) const;
 
 public:
 	static void SetFontAllChildren(wxWindow* parent, const wxFont& font);
@@ -95,7 +98,7 @@ private:
 	wxButton* m_buttonSetting;
 	wxButton* m_buttonAbout;
 	wxStaticText* m_staticTextCharaName;
-	wxComboBox* m_comboBoxUma;
+	DisabledComboBox* m_comboBoxUma;
 	wxStaticText* m_staticTextEventName;
 	wxTextCtrl* m_textCtrlEventSource;
 	std::vector<wxTextCtrl*> m_textCtrlEventTitles;

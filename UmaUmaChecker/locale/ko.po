@@ -13,12 +13,12 @@ msgstr ""
 "X-Generator: Poedit 3.4\n"
 
 #: src\ui\settingdialog.cpp:137
-msgid "*Need to restart application."
+msgid "*The application must be restarted."
 msgstr "애플리케이션을 다시 시작해야 합니다."
 
 #: src\ui\checkupdatedialog.cpp:30
 #, c-format
-msgid "<h1>Available update %s</h1><h2>Update history</h2>"
+msgid "<h1>Update %s is available</h1><h2>Update history</h2>"
 msgstr "<h1>%s 업데이트 가능</h1><h2>업데이트 내역</h2>"
 
 #: src\ui\mainframe.cpp:70
@@ -29,13 +29,21 @@ msgstr "소개"
 msgid "About UmaUmaChecker"
 msgstr "UmaUmaChecker 정보"
 
+#: src\ui\settingdialog.cpp:95
+msgid "Character name [Title]"
+msgstr "캐릭터 이름 [이명]"
+
+#: src\ui\settingdialog.cpp:94
+msgid "[Title] Character name"
+msgstr "[이명] 캐릭터 이름"
+
 #: src\ui\mainframe.cpp:224
 msgid "Always on top"
-msgstr "항상 위에"
+msgstr "항상 위에 표시"
 
 #: src\ui\settingdialog.cpp:309
-msgid "Apply after restart."
-msgstr "재시작 후 적용합니다."
+msgid "Changes will take effect after restarting."
+msgstr "다시 시작한 후 적용됩니다."
 
 #: src\ui\settingdialog.cpp:150
 msgid "BitBlt"
@@ -49,37 +57,37 @@ msgstr "찾아보기"
 msgid "Cancel"
 msgstr "취소"
 
+#: src\ui\settingdialog.cpp:92
+msgid "Character name display order"
+msgstr "캐릭터 이름 표시 순서"
+
 #: src\ui\settingdialog.cpp:146
 msgid "Capture Type"
 msgstr "캡처 유형"
 
 #: src\ui\mainframe.cpp:57
-msgid ""
-"Capture Umamusume window.\n"
-"Click the right button to open save location."
-msgstr ""
-"우마무스메 창 캡처.\n"
-"오른쪽 버튼을 클릭하여 저장 위치 열기."
+msgid "Capture the Umamusume window.\nRight-click to open the save location."
+msgstr "우마무스메 창을 캡처합니다.\n마우스 오른쪽 버튼을 클릭하면 저장 위치가 열립니다."
 
 #: src\ui\settingdialog.cpp:196
-msgid "Capture screen if event is not recognized"
+msgid "Capture the screen if an event is not recognized"
 msgstr "이벤트를 인식하지 못하면 화면 캡처"
 
 #: src\ui\aboutdialog.cpp:68
-msgid "Check Update"
+msgid "Check for Updates"
 msgstr "업데이트 확인"
 
 #: src\ui\mainframe.cpp:97
-msgid "Choise"
-msgstr "선택"
+msgid "Choices"
+msgstr "선택지"
 
 #: src\ui\aboutdialog.cpp:45
-msgid "Contain the following libraries:"
+msgid "Contains the following libraries:"
 msgstr "다음 라이브러리 포함:"
 
 #: src\ui\settingdialog.cpp:88
 msgid "Dark"
-msgstr "어두운"
+msgstr "어둡게"
 
 #: src\ui\settingdialog.cpp:193
 msgid "Debug Mode"
@@ -94,8 +102,8 @@ msgid "Enable Status Bar"
 msgstr "상태 표시줄 사용"
 
 #: src\ui\settingdialog.cpp:117
-msgid "Enable auto start on startup"
-msgstr "시작시 자동으로 시작"
+msgid "Start automatically on launch"
+msgstr "시작 시 자동으로 시작"
 
 #: src\ui\mainframe.cpp:231
 msgid "Error"
@@ -110,19 +118,19 @@ msgid "Failed to capture."
 msgstr "캡처 실패."
 
 #: src\data\eventlibrary.cpp:57
-msgid "Failed to load Scenario Event Data."
+msgid "Failed to load scenario event data."
 msgstr "시나리오 이벤트 데이터를 로드하지 못했습니다."
 
 #: src\data\eventlibrary.cpp:61
-msgid "Failed to load Skill Data."
+msgid "Failed to load skill data."
 msgstr "스킬 데이터를 로드하지 못했습니다."
 
 #: src\data\eventlibrary.cpp:49
-msgid "Failed to load SupportCard Event Data."
-msgstr "SupportCard 이벤트 데이터를 로드하지 못했습니다."
+msgid "Failed to load support card event data."
+msgstr "서포트 카드 이벤트 데이터를 불러오지 못했습니다."
 
 #: src\data\eventlibrary.cpp:53
-msgid "Failed to load Umamusume Event Data."
+msgid "Failed to load Umamusume event data."
 msgstr "우마무스메 이벤트 데이터를 로드하지 못했습니다."
 
 #: src\ui\mainframe.cpp:277
@@ -138,14 +146,11 @@ msgid "General"
 msgstr "일반"
 
 #: src\ui\settingdialog.cpp:106
-msgid "Hide \"no choise\" event"
-msgstr "\"선택 없음\" 이벤트 숨기기"
+msgid "Hide events with no choices"
+msgstr "선택지가 없는 이벤트 숨기기"
 
 #: src\ui\settingdialog.cpp:141
-msgid ""
-"Increase the value then CPU usage and Memory increase.\n"
-"Decrease the value then CPU usage and Memory decrease but be slowly "
-"recognize event."
+msgid "Increasing this value increases CPU and memory usage.\nDecreasing it reduces CPU and memory usage but slows event recognition."
 msgstr ""
 "값을 증가시키면 CPU 사용량 및 메모리 사용량이 증가합니다.\n"
 "값을 감소시키면 CPU 사용량 및 메모리 사용량이 감소하지만 이벤트 인식"
@@ -157,42 +162,42 @@ msgstr "언어"
 
 #: src\ui\settingdialog.cpp:87
 msgid "Light"
-msgstr "밝은"
+msgstr "밝게"
 
 #: src\ui\settingdialog.cpp:166
 msgid "Location"
 msgstr "위치"
 
 #: src\ui\settingdialog.cpp:78
-msgid "Max number of effect line"
-msgstr "최대 효과 라인 수"
+msgid "Maximum number of effect lines"
+msgstr "최대 효과 줄 수"
 
 #: src\ui\mainframe.cpp:61 src\ui\mainframe.cpp:331
-msgid "Merge umamusume skill tab as an image."
-msgstr "umamusume 스킬 탭을 이미지로 병합합니다."
+msgid "Combine the Umamusume skill tab into a single image."
+msgstr "우마무스메의 스킬 탭을 하나의 이미지로 합칩니다."
 
 #: src\ui\settingdialog.cpp:265
-msgid "No available update."
+msgid "No updates are available."
 msgstr "사용 가능한 업데이트 없음."
 
 #: src\ui\mainframe.cpp:283 src\ui\mainframe.cpp:297
-msgid "Not found Umamusume window."
-msgstr "umamusume 창을 찾을 수 없습니다."
+msgid "The Umamusume window was not found."
+msgstr "우마무스메 창을 찾을 수 없습니다."
 
 #: src\ui\settingdialog.cpp:114
-msgid "Notice on startup if there is available update"
+msgid "Notify on startup when an update is available"
 msgstr "사용 가능한 업데이트가 있을 경우 시작 시 알림"
 
 #: src\ui\settingdialog.cpp:128
-msgid "Number of OCR"
+msgid "Number of OCR instances"
 msgstr "OCR 수"
 
 #: src\ui\settingdialog.cpp:124
-msgid "OCR Setting"
+msgid "OCR Settings"
 msgstr "OCR 설정"
 
 #: src\ui\mainframe.cpp:231
-msgid "Please stop merging image to exit."
+msgid "Please stop combining images before exiting."
 msgstr "종료하려면 이미지 병합을 중지하세요."
 
 #: src\ui\mainframe.cpp:64 src\ui\previewframe.cpp:14
@@ -208,11 +213,11 @@ msgid "Screenshot"
 msgstr "스크린샷"
 
 #: src\ui\settingdialog.cpp:270
-msgid "Select screenshot save location"
+msgid "Select the screenshot save location"
 msgstr "스크린샷 저장 위치 선택"
 
 #: src\ui\mainframe.cpp:67 src\ui\settingdialog.cpp:21
-msgid "Setting"
+msgid "Settings"
 msgstr "설정"
 
 #: src\ui\checkupdatedialog.cpp:45
@@ -228,7 +233,7 @@ msgid "Stop"
 msgstr "중지"
 
 #: src\ui\mainframe.cpp:318 src\ui\mainframe.cpp:322
-msgid "Stop merge."
+msgid "Stop combining images."
 msgstr "병합 중지."
 
 #: src\ui\settingdialog.cpp:94
@@ -240,8 +245,8 @@ msgid "Theme"
 msgstr "테마"
 
 #: src\ui\mainframe.cpp:78
-msgid "Training Umamusume"
-msgstr "훈련 umamusume"
+msgid "Umamusume in training"
+msgstr "육성 우마무스메"
 
 #: src\version.h:11 src\ui\mainframe.cpp:277 src\ui\mainframe.cpp:283
 #: src\ui\settingdialog.cpp:260 src\ui\settingdialog.cpp:265
@@ -269,18 +274,18 @@ msgid "Window Font"
 msgstr "창 글꼴"
 
 #: src\ui\settingdialog.cpp:151
-msgid "Windows 10 (above 1903)"
+msgid "Windows 10 (version 1903 or later)"
 msgstr "Windows 10 (버전 1903 이상)"
 
 #: src\ui\settingdialog.cpp:195
-msgid "Write debug log in output.log"
+msgid "Write the debug log to output.log"
 msgstr "디버그 로그를 output.log에 작성"
 
 #: src\ui\mainframe.cpp:532
 #, c-format
-msgid "umamusume: %dx%d"
-msgstr "umamusume: %dx%d"
+msgid "Umamusume: %dx%d"
+msgstr "우마무스메: %dx%d"
 
 #: src\ui\mainframe.cpp:134 src\ui\mainframe.cpp:535
-msgid "umamusume: Not detected"
-msgstr "umamusume: 미탐지"
+msgid "Umamusume: Not detected"
+msgstr "우마무스메: 감지되지 않음"

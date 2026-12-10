@@ -5,7 +5,7 @@
 #include <wx/button.h>
 #include <wx/webrequest.h>
 
-#include "Theme/ThemeWrapper.h"
+#include "UI/Theme/ThemeWrapper.h"
 
 class AboutDialog : public ThemedWindowWrapper<wxDialog>
 {
