@@ -477,8 +477,6 @@
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)\Library</DestinationFolders>
       <DestinationFolders Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)\Library</DestinationFolders>
     </CopyFileToFolders>
-    <None Include="Assets\Recognizer.json" />
-    <None Include="Assets\SkillMerge.json" />
     <None Include="locale\en.po" />
     <None Include="locale\ja.po" />
     <None Include="locale\ko.po" />
