@@ -11,8 +11,11 @@
 #include"Utils/utility.h"
 #include "Log/Log.h"
 
-#include "ScrollbarDetector.h"
 #include "Capture/UmaWindowCapture.h"
+#include "Processor/ScrollPositionProcessor.h"
+#include "Images/ImageTemplateMatcher.h"
+
+#undef RGB
 
 
 cv::Mat BitmapToCvMat(Gdiplus::Bitmap* image)
@@ -29,7 +32,9 @@ cv::Mat BitmapToCvMat(Gdiplus::Bitmap* image)
 }
 
 
-CombineImage::CombineImage() : IsCapture(false), BarLength(0), CurrentScrollPos(0), msec(0)
+CombineImage::CombineImage() :
+	skillConfig(Config::GetInstance()->SkillImageCombiner),
+	IsCapture(false), BarLength(0), CurrentScrollPos(0), msec(0)
 {
 }
 
@@ -161,7 +166,7 @@ void CombineImage::Capture()
 
 void CombineImage::ProcessDetection(const cv::Mat& mat)
 {
-	ScrollbarDetector scroll(mat);
+	ScrollPositionProcessor scroll(mat, skillConfig);
 
 	if (BarLength == 0 && scroll.GetBarLength() > 0) BarLength = scroll.GetBarLength();
 
@@ -194,8 +199,8 @@ void CombineImage::ProcessDetection(const cv::Mat& mat)
 	}
 
 	if (RecognizePoint.x == 0 && RecognizePoint.y == 0) {
-		RecognizePoint.x = 0.02452830188679245283018867924528 * mat.size().width;
-		RecognizePoint.y = std::round(0.46235418875927889713679745493107 * mat.size().height);
+		RecognizePoint.x = skillConfig.SkillListStartCoord.x * mat.size().width;
+		RecognizePoint.y = std::round(skillConfig.SkillListStartCoord.y * mat.size().height);
 	}
 
 	if (IsScanStarted) {
@@ -219,7 +224,7 @@ void CombineImage::ProcessDetection(const cv::Mat& mat)
 			LOG_DEBUG << L"[" << __FUNCTION__ << L"] matchTemplate結果: MaxVal=" << MaxVal << L", RoundedMaxVal=" << RoundedMaxVal << L", IsLast=" << IsLast << L", IsOutOfRange=" << (MaxPt.y < RecognizePoint.y);
 
 			// 検出されなかったとき
-			if (IsLast || RoundedMaxVal < 0.90 || MaxPt.y < RecognizePoint.y) {
+			if (IsLast || RoundedMaxVal < skillConfig.SkillDetectThreshold || MaxPt.y < RecognizePoint.y) {
 				if (IsLast || DetectedY != -1) {
 					Images.push_back(IsLast ? mat.clone() : PrevImage);
 					DetectedYLines.emplace_back(IsLast ? MaxPt.y : DetectedY, -1);
@@ -270,11 +275,14 @@ int CombineImage::GetTemplateImage(const cv::Mat& mat, cv::Mat& cut)
 {
 	cv::Mat bin;
 
-	cv::inRange(mat, cv::Scalar(242, 243, 242), cv::Scalar(242, 243, 242), bin);
+	cv::inRange(mat,
+		cv::Scalar(skillConfig.TemplateBackgroundColor.b, skillConfig.TemplateBackgroundColor.g, skillConfig.TemplateBackgroundColor.r),
+		cv::Scalar(skillConfig.TemplateBackgroundColor.b, skillConfig.TemplateBackgroundColor.g, skillConfig.TemplateBackgroundColor.r),
+		bin);
 
 	cv::Rect rect(
-		0.02452830188679245283018867924528 * mat.size().width, std::round(0.46235418875927889713679745493107 * mat.size().height),
-		0.95283018867924528301886792 * mat.size().width, std::round(0.40402969247083775185577942735949 * mat.size().height)
+		skillConfig.SkillListStartCoord.x * mat.size().width, std::round(skillConfig.SkillListStartCoord.y * mat.size().height),
+		skillConfig.SkillListWidthRatio * mat.size().width, std::round(skillConfig.SkillListHeightRatio * mat.size().height)
 	);
 
 	int y = rect.y + rect.height;
@@ -302,12 +310,12 @@ int CombineImage::GetTemplateImage(const cv::Mat& mat, cv::Mat& cut)
 
 		start_y = y;
 		count++;
-	} while (end_y - start_y <= 10 && count <= 1);
+	} while (end_y - start_y <= skillConfig.MinimumTemplateBandHeight && count <= 1);
 
 	
 
 	// スクロールバーは除外したい
-	cut = cv::Mat(mat, cv::Rect(rect.x, start_y + 1, rect.width - ((rect.x + rect.width) - (int)(0.96544276457883369330453563714903 * mat.size().width) + 1), end_y - start_y)).clone();
+	cut = cv::Mat(mat, cv::Rect(rect.x, start_y + 1, rect.width - ((rect.x + rect.width) - (int)(skillConfig.SkillListRightEdgeRatio * mat.size().width) + 1), end_y - start_y)).clone();
 
 	return start_y;
 }
@@ -315,15 +323,15 @@ int CombineImage::GetTemplateImage(const cv::Mat& mat, cv::Mat& cut)
 void CombineImage::CutRecognizeRange(const cv::Mat& mat, cv::Mat& out)
 {
 	out = cv::Mat(mat, cv::Rect(
-		0.02452830188679245283018867924528 * mat.size().width, std::round(0.46235418875927889713679745493107 * mat.size().height),
-		0.95283018867924528301886792 * mat.size().width, std::round(0.40827147401908801696712619300106 * mat.size().height)
+		skillConfig.SkillListStartCoord.x * mat.size().width, std::round(skillConfig.SkillListStartCoord.y * mat.size().height),
+		skillConfig.SkillListWidthRatio * mat.size().width, std::round(skillConfig.RecognitionRegionHeightRatio * mat.size().height)
 	));
 }
 
 void CombineImage::CutScrollbar(const cv::Mat& src, cv::Mat& out)
 {
 	out = cv::Mat(src, cv::Rect(
-		0.96544276457883369330453563714903 * src.size().width, std::round(0.47515151515151515151515151515152 * src.size().height),
-		0.00862068965517241379310344827586 * src.size().width, std::round(0.38125 * src.size().height) + 1
+		skillConfig.ScrollbarCropStartCoord.x * src.size().width, std::round(skillConfig.ScrollbarCropStartCoord.y * src.size().height),
+		skillConfig.ScrollbarCropWidthRatio * src.size().width, std::round(skillConfig.ScrollbarCropHeightRatio * src.size().height) + 1
 	));
 }

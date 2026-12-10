@@ -22,29 +22,6 @@
 #include "EventDetector.h"
 
 
-const cv::Rect2d Uma::EventTitleBound = { 0.15206185567010309278350515463918, 0.18847603661820140010770059235326, 0.61094941634241245136186770428016, 0.02898550724637681159420289855072 };
-const cv::Rect2d Uma::BottomChoiseBound = { 0.1038, 0.6286, 0.8415, 0.04047 };
-const cv::Rect2d Uma::TrainingCharaAliasNameBound = { 0.31715771230502599653379549393414, 0.11024390243902439024390243902439, 0.66897746967071057192374350086655, 0.02829268292682926829268292682927 };
-const cv::Rect2d Uma::TrainingCharaNameBound = { 0.31715771230502599653379549393414, 0.1375609756097560975609756097561, 0.66897746967071057192374350086655, 0.02439024390243902439024390243902 };
-const cv::Rect2d Uma::EventIconBound = { 0.15206185567010309278350515463918, 0.18551587301587301587301587301587, 0.06701940035273368606701940035273, 0.03769841269841269841269841269841 };
-const cv::Rect2d Uma::StatusBounds[5] = {
-	{ 0.1010638297872340425531914893617, 0.66916167664670658682634730538922, 0.08776595744680851063829787234043, 0.02095808383233532934131736526946 },
-	{ 0.26063829787234042553191489361702, 0.66916167664670658682634730538922, 0.08776595744680851063829787234043, 0.02095808383233532934131736526946 },
-	{ 0.41755319148936170212765957446809, 0.66916167664670658682634730538922, 0.08776595744680851063829787234043, 0.02095808383233532934131736526946 },
-	{ 0.57180851063829787234042553191489, 0.66916167664670658682634730538922, 0.08776595744680851063829787234043, 0.02095808383233532934131736526946 },
-	{ 0.73138297872340425531914893617021, 0.66916167664670658682634730538922, 0.08776595744680851063829787234043, 0.02095808383233532934131736526946 },
-};
-const cv::Rect2d Uma::OptionBounds[5] = {
-	{ 0.1038, 0.2765, 0.8415, 0.04047 },
-	{ 0.1038, 0.3633, 0.8415, 0.04047 },
-	{ 0.1038, 0.4523, 0.8415, 0.04047 },
-	{ 0.1038, 0.5412, 0.8415, 0.04047 },
-	{ 0.1038, 0.6286, 0.8415, 0.04047 },
-};
-
-const double Uma::ResizeRatio = 2.0;
-const float Uma::UnsharpRatio = 2.0f;
-
 Uma::Uma(wxFrame* frame) : bDetected(false), bStop(false), thread(nullptr), CurrentCharacter(nullptr), CurrentEvent(nullptr)
 {
 	this->frame = frame;
@@ -114,13 +91,15 @@ cv::Mat Uma::BitmapToCvMat(Gdiplus::Bitmap* image)
 
 cv::Mat Uma::ImageBinarization(cv::Mat& srcImg)
 {
+	const auto& recognizerConfig = Config::GetInstance()->Recognizer;
 	cv::Mat gray;
 	cv::Mat bin;
 
 	cv::cvtColor(srcImg, gray, cv::COLOR_RGB2GRAY);
 	cv::bitwise_not(gray, gray);
 	//cv::threshold(gray, bin, 100, 255, cv::THRESH_OTSU);
-	cv::adaptiveThreshold(gray, bin, 255, cv::ADAPTIVE_THRESH_GAUSSIAN_C, cv::THRESH_BINARY, 77, 18);
+	cv::adaptiveThreshold(gray, bin, 255, cv::ADAPTIVE_THRESH_GAUSSIAN_C, cv::THRESH_BINARY,
+		recognizerConfig.AdaptiveThresholdBlockSize, recognizerConfig.AdaptiveThresholdConstant);
 	//cv::threshold(gray, bin, 236, 255, cv::THRESH_BINARY_INV);
 
 	return bin.clone();
@@ -210,14 +189,13 @@ std::vector<std::wstring> Uma::RecognizeCharaEventText(const cv::Mat& srcImg, ui
 	cv::Mat cut = srcImg;
 
 	if (HasEventIcon) {
-		double x = Uma::EventIconBound.width * ImageSize.width;
+		double x = Config::GetInstance()->Recognizer.EventIconBound.width * ImageSize.width;
 		cut = cv::Mat(srcImg, cv::Rect(x, 0, cut.size().width - x, cut.size().height));
 	}
 
 	ResizeBest(cut, rsImg, ImageSize.height);
-	//cv::resize(cut, rsImg, cv::Size(), ResizeRatio, ResizeRatio, cv::INTER_CUBIC);
 	rsImg2 = rsImg.clone();
-	UnsharpMask(rsImg, rsImg, UnsharpRatio);
+	UnsharpMask(rsImg, rsImg, Config::GetInstance()->Recognizer.UnsharpRatio);
 
 	cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
 	cv::bitwise_not(gray, gray);
@@ -248,11 +226,15 @@ std::vector<std::wstring> Uma::RecognizeCharaEventText(const cv::Mat& srcImg, ui
 
 bool Uma::IsBottomOption(const cv::Mat& srcImg)
 {
+	const auto& recognizerConfig = Config::GetInstance()->Recognizer;
 	cv::Mat bg;
 	cv::Mat img = srcImg.clone();
 
-	cv::inRange(img, cv::Scalar(5, 40, 100), cv::Scalar(25, 70, 130), bg);
-	return (double)cv::countNonZero(bg) / bg.size().area() > 0.01;
+	cv::inRange(img,
+		cv::Scalar(recognizerConfig.BottomOptionColorMin.b, recognizerConfig.BottomOptionColorMin.g, recognizerConfig.BottomOptionColorMin.r),
+		cv::Scalar(recognizerConfig.BottomOptionColorMax.b, recognizerConfig.BottomOptionColorMax.g, recognizerConfig.BottomOptionColorMax.r),
+		bg);
+	return (double)cv::countNonZero(bg) / bg.size().area() > recognizerConfig.BottomOptionColorRatioThreshold;
 }
 
 std::wstring Uma::GetTextFromImage(const cv::Mat& img)
@@ -357,22 +339,23 @@ void Uma::UnsharpMask(const cv::Mat& mat, cv::Mat& dst, float k)
 void Uma::ResizeBest(const cv::Mat& src, cv::Mat& dest, int height)
 {
 	// フォントサイズが30px～33pxだと一番識別率が良い
-	double ratio = (int)(58.125 * 32) / (double)height;
+	double ratio = Config::GetInstance()->Recognizer.ResizeReferenceHeight / (double)height;
 	cv::resize(src, dest, cv::Size(), ratio, ratio, cv::INTER_CUBIC);
 }
 
 bool Uma::IsEventIcon(const cv::Mat& img)
 {
+	const auto& recognizerConfig = Config::GetInstance()->Recognizer;
 	cv::Mat icon = cv::Mat(img, cv::Rect(
-		Uma::EventIconBound.x * img.size().width,
-		Uma::EventIconBound.y * img.size().height,
-		Uma::EventIconBound.width * img.size().width,
-		Uma::EventIconBound.height * img.size().height
+		recognizerConfig.EventIconBound.x * img.size().width,
+		recognizerConfig.EventIconBound.y * img.size().height,
+		recognizerConfig.EventIconBound.width * img.size().width,
+		recognizerConfig.EventIconBound.height * img.size().height
 	));
 	cv::Mat gray, bin;
 
 	cv::cvtColor(icon, gray, cv::COLOR_RGB2GRAY);
-	cv::threshold(gray, bin, 140, 255, cv::THRESH_BINARY);
+	cv::threshold(gray, bin, recognizerConfig.EventIconBinaryThreshold, 255, cv::THRESH_BINARY);
 
 	std::vector<std::vector<cv::Point>> contours;
 	std::vector<cv::Vec4i> hierarchy;
@@ -384,11 +367,12 @@ bool Uma::IsEventIcon(const cv::Mat& img)
 		for (auto& contour : contours) {
 			std::vector<cv::Point> approx;
 			double arc_len = cv::arcLength(contour, true);
-			cv::approxPolyDP(contour, approx, arc_len * 0.02, true);
+			cv::approxPolyDP(contour, approx, arc_len * recognizerConfig.EventIconContourApproximationRatio, true);
 
 			if (cv::isContourConvex(approx)) {
 				cv::Rect rect = cv::boundingRect(approx);
-				return std::abs(rect.width - rect.height) <= 2 && (double)rect.width / bin.size().width >= 0.75;
+				return std::abs(rect.width - rect.height) <= recognizerConfig.EventIconSquareTolerance &&
+					(double)rect.width / bin.size().width >= recognizerConfig.EventIconMinimumWidthRatio;
 			}
 		}
 	}
@@ -473,19 +457,20 @@ void Uma::OutputMissingEventInfo(Gdiplus::Bitmap* image, uint64 hash, const std:
 
 bool Uma::DetectCharaStatus(const cv::Mat& src)
 {
+	const auto& recognizerConfig = Config::GetInstance()->Recognizer;
 	for (int i = 0; i < 5; i++) {
 		cv::Mat cut = cv::Mat(src, cv::Rect(
-			Uma::StatusBounds[i].x * src.size().width,
-			Uma::StatusBounds[i].y * src.size().height,
-			Uma::StatusBounds[i].width * src.size().width,
-			Uma::StatusBounds[i].height * src.size().height
+			recognizerConfig.StatusBounds[i].x * src.size().width,
+			recognizerConfig.StatusBounds[i].y * src.size().height,
+			recognizerConfig.StatusBounds[i].width * src.size().width,
+			recognizerConfig.StatusBounds[i].height * src.size().height
 		));
 
 		cv::Mat rsImg, gray, bin;
 
-		cv::resize(cut, rsImg, cv::Size(), ResizeRatio, ResizeRatio, cv::INTER_CUBIC);
+		cv::resize(cut, rsImg, cv::Size(), recognizerConfig.ResizeRatio, recognizerConfig.ResizeRatio, cv::INTER_CUBIC);
 		cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
-		cv::threshold(gray, bin, 120, 255, cv::THRESH_BINARY);
+		cv::threshold(gray, bin, recognizerConfig.StatusBinaryThreshold, 255, cv::THRESH_BINARY);
 
 		double ratio = (double)cv::countNonZero(bin) / bin.size().area();
 
@@ -515,15 +500,16 @@ std::shared_ptr<EventSource> Uma::GetScenarioEventByBottomOption(const cv::Mat& 
 
 std::vector<std::wstring> Uma::RecognizeAllEventTitles(EventSource* event, const cv::Mat& img, BaseData* data)
 {
+	const auto& recognizerConfig = Config::GetInstance()->Recognizer;
 	std::vector<cv::Mat> optionImages;
 
 	for (int i = 0; i < 5; i++) {
 		cv::Mat rsImg, gray, bin;
 		cv::Mat cut = cv::Mat(img, cv::Rect(
-			Uma::OptionBounds[i].x * img.size().width,
-			Uma::OptionBounds[i].y * img.size().height,
-			Uma::OptionBounds[i].width * img.size().width,
-			Uma::OptionBounds[i].height * img.size().height
+			recognizerConfig.OptionBounds[i].x * img.size().width,
+			recognizerConfig.OptionBounds[i].y * img.size().height,
+			recognizerConfig.OptionBounds[i].width * img.size().width,
+			recognizerConfig.OptionBounds[i].height * img.size().height
 		));
 
 		if (!IsBottomOption(cut)) {
@@ -532,7 +518,7 @@ std::vector<std::wstring> Uma::RecognizeAllEventTitles(EventSource* event, const
 
 		ResizeBest(cut, rsImg, img.size().height);
 		cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
-		cv::threshold(gray, bin, 90, 255, cv::THRESH_BINARY);
+		cv::threshold(gray, bin, recognizerConfig.OptionBinaryThreshold, 255, cv::THRESH_BINARY);
 
 		optionImages.push_back(bin);
 	}
@@ -565,12 +551,12 @@ std::shared_ptr<EventSource> Uma::DetectEvent(const cv::Mat& srcImg, uint64* pHa
 	uint64 hash = 0;
 	Config* config = Config::GetInstance();
 	cv::Mat cut = cv::Mat(srcImg, cv::Rect(
-		Uma::EventTitleBound.x * srcImg.size().width,
-		Uma::EventTitleBound.y * srcImg.size().height,
-		Uma::EventTitleBound.width * srcImg.size().width,
-		Uma::EventTitleBound.height * srcImg.size().height
+		config->Recognizer.EventBound.x * srcImg.size().width,
+		config->Recognizer.EventBound.y * srcImg.size().height,
+		config->Recognizer.EventBound.width * srcImg.size().width,
+		config->Recognizer.EventBound.height * srcImg.size().height
 	));
-	EventDetector detector(cut);
+	EventDetector detector(cut, config->Recognizer);
 	auto EventType = detector.GetEventType();
 
 	ImageSize = srcImg.size();
@@ -651,40 +637,44 @@ std::shared_ptr<EventSource> Uma::AdjustRandomEvent(std::shared_ptr<EventSource>
 
 EventRoot* Uma::DetectTrainingCharaName(const cv::Mat& srcImg)
 {
+	const auto& recognizerConfig = Config::GetInstance()->Recognizer;
 	cv::Mat cut1 = cv::Mat(srcImg, cv::Rect(
-		Uma::TrainingCharaNameBound.x * srcImg.size().width,
-		Uma::TrainingCharaNameBound.y * srcImg.size().height,
-		Uma::TrainingCharaNameBound.width * srcImg.size().width,
-		Uma::TrainingCharaNameBound.height * srcImg.size().height
+		recognizerConfig.CharacterNameBound.x * srcImg.size().width,
+		recognizerConfig.CharacterNameBound.y * srcImg.size().height,
+		recognizerConfig.CharacterNameBound.width * srcImg.size().width,
+		recognizerConfig.CharacterNameBound.height * srcImg.size().height
 	));
 	cv::Mat bin1, bin2, bg;
 
 	// 判定
-	cv::inRange(cut1, cv::Scalar(15, 55, 115), cv::Scalar(80, 114, 160), bg);
+	cv::inRange(cut1,
+		cv::Scalar(recognizerConfig.TrainingCharacterColorMin.b, recognizerConfig.TrainingCharacterColorMin.g, recognizerConfig.TrainingCharacterColorMin.r),
+		cv::Scalar(recognizerConfig.TrainingCharacterColorMax.b, recognizerConfig.TrainingCharacterColorMax.g, recognizerConfig.TrainingCharacterColorMax.r),
+		bg);
 	double ratio = (double)cv::countNonZero(bg) / bg.size().area();
 
-	if (ratio > 0.04) {
+	if (ratio > recognizerConfig.TrainingCharacterColorRatioThreshold) {
 		{
 			cv::Mat rsImg, gray;
 
-			cv::resize(cut1, rsImg, cv::Size(), ResizeRatio, ResizeRatio, cv::INTER_CUBIC);
-			UnsharpMask(rsImg, rsImg, UnsharpRatio);
+			cv::resize(cut1, rsImg, cv::Size(), recognizerConfig.ResizeRatio, recognizerConfig.ResizeRatio, cv::INTER_CUBIC);
+			UnsharpMask(rsImg, rsImg, recognizerConfig.UnsharpRatio);
 			cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
-			cv::threshold(gray, bin1, 85, 255, cv::THRESH_BINARY);
+			cv::threshold(gray, bin1, recognizerConfig.CharacterNameBinaryThreshold, 255, cv::THRESH_BINARY);
 		}
 		{
 			cv::Mat cut2 = cv::Mat(srcImg, cv::Rect(
-				Uma::TrainingCharaAliasNameBound.x * srcImg.size().width,
-				Uma::TrainingCharaAliasNameBound.y * srcImg.size().height,
-				Uma::TrainingCharaAliasNameBound.width * srcImg.size().width,
-				Uma::TrainingCharaAliasNameBound.height * srcImg.size().height
+				recognizerConfig.CharacterAliasNameBound.x * srcImg.size().width,
+				recognizerConfig.CharacterAliasNameBound.y * srcImg.size().height,
+				recognizerConfig.CharacterAliasNameBound.width * srcImg.size().width,
+				recognizerConfig.CharacterAliasNameBound.height * srcImg.size().height
 			));
 			cv::Mat rsImg, gray;
 
-			cv::resize(cut2, rsImg, cv::Size(), ResizeRatio, ResizeRatio, cv::INTER_CUBIC);
-			UnsharpMask(rsImg, rsImg, UnsharpRatio);
+			cv::resize(cut2, rsImg, cv::Size(), recognizerConfig.ResizeRatio, recognizerConfig.ResizeRatio, cv::INTER_CUBIC);
+			UnsharpMask(rsImg, rsImg, recognizerConfig.UnsharpRatio);
 			cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
-			cv::threshold(gray, bin2, 85, 255, cv::THRESH_BINARY);
+			cv::threshold(gray, bin2, recognizerConfig.CharacterNameBinaryThreshold, 255, cv::THRESH_BINARY);
 		}
 
 		std::wstring alias;
@@ -802,19 +792,20 @@ std::shared_ptr<EventSource> Uma::GetScenarioEvent(const std::vector<std::wstrin
 
 std::shared_ptr<EventSource> Uma::RecognizeBottomOption(const cv::Mat& srcImg, BaseData* data, EventRoot* root)
 {
+	const auto& recognizerConfig = Config::GetInstance()->Recognizer;
 	cv::Mat rsImg, gray, bin;
 	cv::Mat cut = cv::Mat(srcImg, cv::Rect(
-		Uma::BottomChoiseBound.x * srcImg.size().width,
-		Uma::BottomChoiseBound.y * srcImg.size().height,
-		Uma::BottomChoiseBound.width * srcImg.size().width,
-		Uma::BottomChoiseBound.height * srcImg.size().height
+		recognizerConfig.BottomOptionBound.x * srcImg.size().width,
+		recognizerConfig.BottomOptionBound.y * srcImg.size().height,
+		recognizerConfig.BottomOptionBound.width * srcImg.size().width,
+		recognizerConfig.BottomOptionBound.height * srcImg.size().height
 	));
 
 	if (!IsBottomOption(cut)) return nullptr;
 
 	ResizeBest(cut, rsImg, srcImg.size().height);
 	cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
-	cv::threshold(gray, bin, 90, 255, cv::THRESH_BINARY);
+	cv::threshold(gray, bin, recognizerConfig.OptionBinaryThreshold, 255, cv::THRESH_BINARY);
 
 	std::wstring text = Tesseract::Recognize(bin);
 	if (!text.empty()) {
@@ -849,9 +840,8 @@ std::vector<std::wstring> Uma::RecognizeCardEventText(const cv::Mat& srcImg, uin
 	cv::Mat rsImg, rsImg2;
 
 	ResizeBest(srcImg, rsImg, ImageSize.height);
-	//cv::resize(cut, rsImg, cv::Size(), ResizeRatio, ResizeRatio, cv::INTER_CUBIC);
 	rsImg2 = rsImg.clone();
-	UnsharpMask(rsImg, rsImg, UnsharpRatio);
+	UnsharpMask(rsImg, rsImg, Config::GetInstance()->Recognizer.UnsharpRatio);
 
 	cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
 	cv::bitwise_not(gray, gray);
@@ -886,9 +876,8 @@ std::vector<std::wstring> Uma::RecognizeScenarioEventText(const cv::Mat& srcImg,
 	cv::Mat rsImg, rsImg2;
 
 	ResizeBest(srcImg, rsImg, ImageSize.height);
-	//cv::resize(cut, rsImg, cv::Size(), ResizeRatio, ResizeRatio, cv::INTER_CUBIC);
 	rsImg2 = rsImg.clone();
-	UnsharpMask(rsImg, rsImg, UnsharpRatio);
+	UnsharpMask(rsImg, rsImg, Config::GetInstance()->Recognizer.UnsharpRatio);
 
 	cv::cvtColor(rsImg, gray, cv::COLOR_RGB2GRAY);
 	cv::bitwise_not(gray, gray);

@@ -2,6 +2,8 @@
 
 #include <opencv2/opencv.hpp>
 
+class RecognizerConfig;
+
 class EventDetector
 {
 public:
@@ -13,7 +15,7 @@ public:
 	};
 
 public:
-	EventDetector(cv::Mat& image);
+	EventDetector(cv::Mat& image, const RecognizerConfig& config);
 
 	EventType GetEventType();
 
@@ -24,6 +26,7 @@ private:
 
 private:
 	cv::Mat& image;
+	const RecognizerConfig& config;
 	bool IsDetected;
 	EventType Type;
 };

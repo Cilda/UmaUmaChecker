@@ -21,7 +21,10 @@ Config::~Config()
 
 bool Config::Load()
 {
-	std::ifstream input(utility::GetExeDirectory() + L"\\config.json");
+	std::filesystem::path executableDirectory(utility::GetExeDirectory());
+	Recognizer.Load(executableDirectory / L"Assets" / L"Recognizer.json");
+	SkillImageCombiner.Load(executableDirectory / L"Assets" / L"SkillCombiner.json");
+	std::ifstream input(executableDirectory / L"config.json");
 
 	try {
 		json config = json::parse(input, nullptr, false);

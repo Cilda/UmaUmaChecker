@@ -104,15 +104,6 @@ private:
 	bool DetectCharaStatus(const cv::Mat& src);
 
 public:
-	static const cv::Rect2d EventTitleBound;
-	static const cv::Rect2d BottomChoiseBound;
-	static const cv::Rect2d TrainingCharaAliasNameBound;
-	static const cv::Rect2d TrainingCharaNameBound;
-	static const cv::Rect2d EventIconBound;
-	static const cv::Rect2d StatusBounds[5];
-	static const cv::Rect2d OptionBounds[5];
-
-public:
 	EventSource* CurrentEvent;
 
 private:
@@ -132,7 +123,4 @@ private:
 	// for event
 	wxFrame* frame;
 
-private:
-	static const double ResizeRatio;
-	static const float UnsharpRatio;
 };
