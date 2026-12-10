@@ -2,26 +2,10 @@
 
 #include <wx/log.h>
 
+#include "Config/RecognizerConfig.h"
 #include "Tesseract/Tesseract.h"
 
-
-cv::Rect2d UmaTripRecognizer::range = {
-	0.02777777777777777777777777777778,
-	0.2890625,
-	0.92849206349206349206349206349206,
-	0.37276785714285714285714285714286
-};
-cv::Rect2d UmaTripRecognizer::TitleRange = {
-	0.01388888888888888888888888888889,
-	0.23102678571428571428571428571429,
-	0.9781746031746031746031746031746,
-	0.04799107142857142857142857142857
-};
-double UmaTripRecognizer::StartXRatio = 0.183;
-double UmaTripRecognizer::WidthRatio = 0.459;
-double UmaTripRecognizer::HeightRatio = 0.41;
-
-UmaTripRecognizer::UmaTripRecognizer()
+UmaTripRecognizer::UmaTripRecognizer(const RecognizerConfig& config) : config(config)
 {
 }
 
@@ -37,9 +21,12 @@ bool UmaTripRecognizer::Detect(cv::Mat& src, std::vector<std::wstring>& vec)
 
 	if (!IsDialog(src)) return L"";
 
-	auto img = cv::Mat(src, cv::Rect(range.x * src.size().width, range.y * src.size().height, range.width * src.size().width, range.height * src.size().height));
+	auto img = cv::Mat(src, cv::Rect(config.TripTextBounds.x * src.size().width, config.TripTextBounds.y * src.size().height, config.TripTextBounds.width * src.size().width, config.TripTextBounds.height * src.size().height));
 	
-	cv::inRange(img, cv::Scalar(242, 243, 242), cv::Scalar(242, 243, 242), bin);
+	cv::inRange(img,
+		cv::Scalar(config.TripTextBackgroundColor.b, config.TripTextBackgroundColor.g, config.TripTextBackgroundColor.r),
+		cv::Scalar(config.TripTextBackgroundColor.b, config.TripTextBackgroundColor.g, config.TripTextBackgroundColor.r),
+		bin);
 	cv::findContours(bin, contours, hierarchy, cv::RETR_TREE, cv::CHAIN_APPROX_SIMPLE);
 
 	// 先頭は画像自体の枠なので削除
@@ -52,21 +39,21 @@ bool UmaTripRecognizer::Detect(cv::Mat& src, std::vector<std::wstring>& vec)
 	}
 
 	for (auto& rect : rects) {
-		int start_x = rect.x + rect.width * StartXRatio;
+		int start_x = rect.x + rect.width * config.TripNameStartXRatio;
 		int start_y = rect.y;
-		int width = rect.width * WidthRatio;
-		int height = rect.height * HeightRatio;
+		int width = rect.width * config.TripNameWidthRatio;
+		int height = rect.height * config.TripNameHeightRatio;
 
 		auto img_name = cv::Mat(img, cv::Rect(start_x, start_y, width, height));
 		cv::Mat gray, bin;
 
-		cv::resize(img_name, img_name, cv::Size(), 2, 2, cv::INTER_CUBIC);
+		cv::resize(img_name, img_name, cv::Size(), config.TripResizeRatio, config.TripResizeRatio, cv::INTER_CUBIC);
 		cv::cvtColor(img_name, gray, cv::COLOR_RGB2GRAY);
-		cv::threshold(gray, bin, 90, 255, cv::THRESH_BINARY);
+		cv::threshold(gray, bin, config.TripBinaryThreshold, 255, cv::THRESH_BINARY);
 
 		double black_ratio = (bin.size().area() - cv::countNonZero(bin)) / (double)bin.size().area();
 
-		if (black_ratio > 0.01) {
+		if (black_ratio > config.TripTextBlackRatioThreshold) {
 			std::wstring name = Tesseract::RecognizeAsRaw(bin);
 			vec.push_back(name);
 		}
@@ -78,14 +65,17 @@ bool UmaTripRecognizer::Detect(cv::Mat& src, std::vector<std::wstring>& vec)
 bool UmaTripRecognizer::IsDialog(cv::Mat& src)
 {
 	cv::Mat img = cv::Mat(src, cv::Rect(
-		TitleRange.x * src.size().width,
-		TitleRange.y * src.size().height,
-		TitleRange.width * src.size().width,
-		TitleRange.height * src.size().height
+		config.TripTitleBounds.x * src.size().width,
+		config.TripTitleBounds.y * src.size().height,
+		config.TripTitleBounds.width * src.size().width,
+		config.TripTitleBounds.height * src.size().height
 	));
 	cv::Mat bin;
-	cv::inRange(img, cv::Scalar(5, 190, 103), cv::Scalar(15, 215, 150), bin);
+	cv::inRange(img,
+		cv::Scalar(config.TripDialogColorMin.b, config.TripDialogColorMin.g, config.TripDialogColorMin.r),
+		cv::Scalar(config.TripDialogColorMax.b, config.TripDialogColorMax.g, config.TripDialogColorMax.r),
+		bin);
 	double ratio = cv::countNonZero(bin) / (double)bin.size().area();
 
-	return ratio > 0.7;
+	return ratio > config.TripDialogColorRatioThreshold;
 }

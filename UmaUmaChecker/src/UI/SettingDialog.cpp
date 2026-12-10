@@ -15,7 +15,7 @@
 
 #include "Utils/utility.h"
 #include "Config/Config.h"
-#include "../../../libwinrt/winrt_capture.h"
+#include "winrt_capture.h"
 #include "version.h"
 
 SettingDialog::SettingDialog(wxWindow* parent, Config* config) : ThemedWindowWrapper<wxDialog>(parent, wxID_ANY, _("Setting"), wxDefaultPosition, wxSize(500, -1), wxDEFAULT_DIALOG_STYLE)

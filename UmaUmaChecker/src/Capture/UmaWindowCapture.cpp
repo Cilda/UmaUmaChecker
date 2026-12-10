@@ -4,7 +4,7 @@
 #include <gdiplus.h>
 
 #include "Config/Config.h"
-#include "../../../libwinrt/winrt_capture.h"
+#include "winrt_capture.h"
 
 
 struct GraphicsCapture* UmaWindowCapture::capture = nullptr;

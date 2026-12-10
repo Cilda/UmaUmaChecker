@@ -50,7 +50,7 @@ private:
 	void CutScrollbar(const cv::Mat& src, cv::Mat& out);
 
 private:
-	//const SkillImageCombinerConfig& config;
+	const SkillImageCombinerConfig& skillConfig;
 
 	bool IsCapture;
 	bool IsScanStarted;

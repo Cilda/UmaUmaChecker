@@ -9,9 +9,11 @@
 #include "Images/ImageTemplateMatcher.h"
 #include "Images/ImageConverter.h"
 #include "Capture/UmaWindowCapture.h"
+#include "Config/SkillImageCombinerConfig.h"
 
 
-SkillImageCombiner::SkillImageCombiner() :
+SkillImageCombiner::SkillImageCombiner(const SkillImageCombinerConfig& config) :
+	config(config),
 	minDetectVerticalPosition(-1), ScrollOnTop(false), processedScrollPos(-1), hasError(false)
 {
 }
@@ -35,7 +37,7 @@ bool SkillImageCombiner::Process(bool IsDestroy)
 		return false;
 	}
 
-	ScrollPositionProcessor scrollPos(mat);
+	ScrollPositionProcessor scrollPos(mat, config);
 
 	if (!scrollPos.IsValid()) {
 		SetError(L"Could not find scrollbar.");
@@ -84,9 +86,9 @@ bool SkillImageCombiner::Process(bool IsDestroy)
 		ImageTemplateMatcher matcher(templateImage);
 		double ratio = matcher.Match(mat);
 		cv::Point point = matcher.GetMatchPoint();
-		const double minRecognizeY = std::round(0.46235418875927889713679745493107 * mat.size().height);
+		const double minRecognizeY = std::round(config.SkillListStartCoord.y * mat.size().height);
 
-		if (ratio >= 0.90 && point.y >= minRecognizeY && !IsDestroy) {
+		if (ratio >= config.SkillDetectThreshold && point.y >= minRecognizeY && !IsDestroy) {
 			if (minDetectVerticalPosition == -1 || point.y < minDetectVerticalPosition)
 				minDetectVerticalPosition = point.y;
 		}
@@ -151,8 +153,8 @@ cv::Mat SkillImageCombiner::CutTemplateImage(const cv::Mat& src, int* detectY)
 {
 	cv::Mat bin;
 	cv::Rect rect(
-		0.02452830188679245283018867924528 * src.size().width, std::round(0.46235418875927889713679745493107 * src.size().height),
-		0.95283018867924528301886792 * src.size().width, std::round(0.40402969247083775185577942735949 * src.size().height)
+		config.SkillListStartCoord.x * src.size().width, std::round(config.SkillListStartCoord.y * src.size().height),
+		config.SkillListWidthRatio * src.size().width, std::round(config.SkillListHeightRatio * src.size().height)
 	);
 	int y = rect.y + rect.height;
 	int start_y = y;
@@ -160,7 +162,10 @@ cv::Mat SkillImageCombiner::CutTemplateImage(const cv::Mat& src, int* detectY)
 	int count = 0;
 	cv::Mat cut;
 
-	cv::inRange(src, cv::Scalar(242, 243, 242), cv::Scalar(242, 243, 242), bin);
+	cv::inRange(src,
+		cv::Scalar(config.TemplateBackgroundColor.b, config.TemplateBackgroundColor.g, config.TemplateBackgroundColor.r),
+		cv::Scalar(config.TemplateBackgroundColor.b, config.TemplateBackgroundColor.g, config.TemplateBackgroundColor.r),
+		bin);
 
 	do {
 		end_y = start_y;
@@ -182,10 +187,10 @@ cv::Mat SkillImageCombiner::CutTemplateImage(const cv::Mat& src, int* detectY)
 
 		start_y = y;
 		count++;
-	} while (end_y - start_y <= 10 && count <= 1);
+	} while (end_y - start_y <= config.MinimumTemplateBandHeight && count <= 1);
 
 	// スクロールバーは除外したい
-	cut = cv::Mat(src, cv::Rect(rect.x, start_y + 1, rect.width - ((rect.x + rect.width) - (int)(0.96544276457883369330453563714903 * src.size().width) + 1), end_y - start_y)).clone();
+	cut = cv::Mat(src, cv::Rect(rect.x, start_y + 1, rect.width - ((rect.x + rect.width) - (int)(config.SkillListRightEdgeRatio * src.size().width) + 1), end_y - start_y)).clone();
 	*detectY = start_y;
 
 	return cut;

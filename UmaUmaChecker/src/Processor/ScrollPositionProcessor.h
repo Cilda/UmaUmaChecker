@@ -4,6 +4,7 @@
 
 #include "Point.h"
 #include "Range.h"
+#include "Config/SkillImageCombinerConfig.h"
 
 namespace cv {
 	class Mat;
@@ -12,7 +13,7 @@ namespace cv {
 class ScrollPositionProcessor
 {
 public:
-	ScrollPositionProcessor(const cv::Mat& img);
+	ScrollPositionProcessor(const cv::Mat& img, const SkillImageCombinerConfig& config);
 	~ScrollPositionProcessor();
 
 	bool IsValid() const;
@@ -30,10 +31,7 @@ private:
 	std::vector<Point<int>> GetScrollBar(const cv::Mat& img, const Point<int>& start, const Point<int>& end);
 	
 private:
-	static Point<double> Start;
-	static Point<double> End;
-
-private:
+	const SkillImageCombinerConfig& config;
 	bool valid;
 
 	Point<int> ScrollStart;

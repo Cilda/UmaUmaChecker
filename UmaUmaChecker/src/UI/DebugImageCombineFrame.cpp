@@ -8,6 +8,7 @@
 #include <wx/msgdlg.h>
 #include <opencv2/opencv.hpp>
 
+#include "Config/Config.h"
 #include "Images/Combine/SkillImageCombiner.h"
 
 
@@ -105,7 +106,7 @@ void DebugImageCombineFrame::OnThreadUpdate(wxThreadEvent& event)
 
 void* DebugImageCombineFrame::Entry()
 {
-	SkillImageCombiner combiner;
+	SkillImageCombiner combiner(Config::GetInstance()->SkillImageCombiner);
 
 	while (!GetThread()->TestDestroy()) {
 		if (!combiner.Process(GetThread()->TestDestroy())) break;

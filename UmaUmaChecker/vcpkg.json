@@ -1,6 +1,4 @@
 {
-  "name": "umaumacheckerpackage",
-  "version": "1.0",
   "dependencies": [
     {
       "name": "opencv4",

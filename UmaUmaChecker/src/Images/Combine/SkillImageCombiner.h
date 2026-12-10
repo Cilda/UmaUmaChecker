@@ -6,10 +6,12 @@
 
 #include <opencv2/opencv.hpp>
 
+class SkillImageCombinerConfig;
+
 class SkillImageCombiner
 {
 public:
-	SkillImageCombiner();
+	SkillImageCombiner(const SkillImageCombinerConfig& config);
 	~SkillImageCombiner();
 
 	bool Process(bool IsDestroy);
@@ -25,6 +27,7 @@ private:
 	void SetError(const std::wstring& message);
 
 private:
+	const SkillImageCombinerConfig& config;
 	std::vector<int> detectVerticalPositions; // for debug
 	std::vector<cv::Mat> frames;
 	int width, height;

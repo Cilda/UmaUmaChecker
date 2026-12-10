@@ -8,7 +8,7 @@
       },
       {
         "x": 0.967,
-        "y": 0.992
+        "y": 0.92
       }
     ],
     "ScanMinCoord": {
@@ -43,6 +43,21 @@
   "SkillListStartPoint": {
     "x": 0.02452830188679245283018867924528,
     "y": 0.46235418875927889713679745493107
+  },
+  "SkillListWidthRatio": 0.95283018867924528301886792,
+  "SkillListHeightRatio": 0.40402969247083775185577942735949,
+  "SkillListRightEdgeRatio": 0.96544276457883369330453563714903,
+  "MinimumTemplateBandHeight": 10,
+  "RecognitionRegionHeightRatio": 0.40827147401908801696712619300106,
+  "ScrollbarCrop": {
+    "StartPoint": { "x": 0.96544276457883369330453563714903, "y": 0.47515151515151515151515151515152 },
+    "WidthRatio": 0.00862068965517241379310344827586,
+    "HeightRatio": 0.38125
+  },
+  "TemplateBackgroundColor": {
+    "r": 242,
+    "g": 243,
+    "b": 242
   },
   "SkillDetectThreshold": 0.90
 }
