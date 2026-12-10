@@ -12,13 +12,13 @@ msgstr ""
 "X-Generator: Poedit 3.4\n"
 
 #: src\ui\settingdialog.cpp:137
-msgid "*Need to restart application."
-msgstr "*Need to restart application."
+msgid "*The application must be restarted."
+msgstr "*The application must be restarted."
 
 #: src\ui\checkupdatedialog.cpp:30
 #, c-format
-msgid "<h1>Available update %s</h1><h2>Update history</h2>"
-msgstr "<h1>Available update %s</h1><h2>Update history</h2>"
+msgid "<h1>Update %s is available</h1><h2>Update history</h2>"
+msgstr "<h1>Update %s is available</h1><h2>Update history</h2>"
 
 #: src\ui\mainframe.cpp:70
 msgid "About"
@@ -28,13 +28,21 @@ msgstr "About"
 msgid "About UmaUmaChecker"
 msgstr "About UmaUmaChecker"
 
+#: src\ui\settingdialog.cpp:95
+msgid "Character name [Title]"
+msgstr "Character name [Title]"
+
+#: src\ui\settingdialog.cpp:94
+msgid "[Title] Character name"
+msgstr "[Title] Character name"
+
 #: src\ui\mainframe.cpp:224
 msgid "Always on top"
-msgstr ""
+msgstr "Always on top"
 
 #: src\ui\settingdialog.cpp:309
-msgid "Apply after restart."
-msgstr "Apply after restart."
+msgid "Changes will take effect after restarting."
+msgstr "Changes will take effect after restarting."
 
 #: src\ui\settingdialog.cpp:150
 msgid "BitBlt"
@@ -48,33 +56,33 @@ msgstr "Browse"
 msgid "Cancel"
 msgstr "Cancel"
 
+#: src\ui\settingdialog.cpp:92
+msgid "Character name display order"
+msgstr "Character name display order"
+
 #: src\ui\settingdialog.cpp:146
 msgid "Capture Type"
 msgstr "Capture Type"
 
 #: src\ui\mainframe.cpp:57
-msgid ""
-"Capture Umamusume window.\n"
-"Click the right button to open save location."
-msgstr ""
-"Capture Umamusume window.\n"
-"Click the right button to open save location."
+msgid "Capture the Umamusume window.\nRight-click to open the save location."
+msgstr "Capture the Umamusume window.\nRight-click to open the save location."
 
 #: src\ui\settingdialog.cpp:196
-msgid "Capture screen if event is not recognized"
-msgstr "Capture screen if event is not recognized"
+msgid "Capture the screen if an event is not recognized"
+msgstr "Capture the screen if an event is not recognized"
 
 #: src\ui\aboutdialog.cpp:68
-msgid "Check Update"
-msgstr "Check Update"
+msgid "Check for Updates"
+msgstr "Check for Updates"
 
 #: src\ui\mainframe.cpp:97
-msgid "Choise"
-msgstr "Choise"
+msgid "Choices"
+msgstr "Choices"
 
 #: src\ui\aboutdialog.cpp:45
-msgid "Contain the following libraries:"
-msgstr "Contain the following libraries:"
+msgid "Contains the following libraries:"
+msgstr "Contains the following libraries:"
 
 #: src\ui\settingdialog.cpp:88
 msgid "Dark"
@@ -93,8 +101,8 @@ msgid "Enable Status Bar"
 msgstr "Enable Status Bar"
 
 #: src\ui\settingdialog.cpp:117
-msgid "Enable auto start on startup"
-msgstr "Enable auto start on startup"
+msgid "Start automatically on launch"
+msgstr "Start automatically on launch"
 
 #: src\ui\mainframe.cpp:231
 msgid "Error"
@@ -109,20 +117,20 @@ msgid "Failed to capture."
 msgstr "Failed to capture."
 
 #: src\data\eventlibrary.cpp:57
-msgid "Failed to load Scenario Event Data."
-msgstr "Failed to load Scenario Event Data."
+msgid "Failed to load scenario event data."
+msgstr "Failed to load scenario event data."
 
 #: src\data\eventlibrary.cpp:61
-msgid "Failed to load Skill Data."
-msgstr "Failed to load Skill Data."
+msgid "Failed to load skill data."
+msgstr "Failed to load skill data."
 
 #: src\data\eventlibrary.cpp:49
-msgid "Failed to load SupportCard Event Data."
-msgstr "Failed to load SupportCard Event Data."
+msgid "Failed to load support card event data."
+msgstr "Failed to load support card event data."
 
 #: src\data\eventlibrary.cpp:53
-msgid "Failed to load Umamusume Event Data."
-msgstr "Failed to load Umamusume Event Data."
+msgid "Failed to load Umamusume event data."
+msgstr "Failed to load Umamusume event data."
 
 #: src\ui\mainframe.cpp:277
 msgid "Failed to save image."
@@ -137,18 +145,12 @@ msgid "General"
 msgstr "General"
 
 #: src\ui\settingdialog.cpp:106
-msgid "Hide \"no choise\" event"
-msgstr "Hide \"no choise\" event"
+msgid "Hide events with no choices"
+msgstr "Hide events with no choices"
 
 #: src\ui\settingdialog.cpp:141
-msgid ""
-"Increase the value then CPU usage and Memory increase.\n"
-"Decrease the value then CPU usage and Memory decrease but be slowly "
-"recognize event."
-msgstr ""
-"Increase the value then CPU usage and Memory increase.\n"
-"Decrease the value then CPU usage and Memory decrease but be slowly "
-"recognize event."
+msgid "Increasing this value increases CPU and memory usage.\nDecreasing it reduces CPU and memory usage but slows event recognition."
+msgstr "Increasing this value increases CPU and memory usage.\nDecreasing it reduces CPU and memory usage but slows event recognition."
 
 #: src\ui\settingdialog.cpp:92
 msgid "Language"
@@ -163,36 +165,36 @@ msgid "Location"
 msgstr "Location"
 
 #: src\ui\settingdialog.cpp:78
-msgid "Max number of effect line"
-msgstr "Max number of effect line"
+msgid "Maximum number of effect lines"
+msgstr "Maximum number of effect lines"
 
 #: src\ui\mainframe.cpp:61 src\ui\mainframe.cpp:331
-msgid "Merge umamusume skill tab as an image."
-msgstr "Merge umamusume skill tab as an image."
+msgid "Combine the Umamusume skill tab into a single image."
+msgstr "Combine the Umamusume skill tab into a single image."
 
 #: src\ui\settingdialog.cpp:265
-msgid "No available update."
-msgstr "No available update."
+msgid "No updates are available."
+msgstr "No updates are available."
 
 #: src\ui\mainframe.cpp:283 src\ui\mainframe.cpp:297
-msgid "Not found Umamusume window."
-msgstr "Not found Umamusume window."
+msgid "The Umamusume window was not found."
+msgstr "The Umamusume window was not found."
 
 #: src\ui\settingdialog.cpp:114
-msgid "Notice on startup if there is available update"
-msgstr "Notice on startup if there is available update"
+msgid "Notify on startup when an update is available"
+msgstr "Notify on startup when an update is available"
 
 #: src\ui\settingdialog.cpp:128
-msgid "Number of OCR"
-msgstr "Number of OCR"
+msgid "Number of OCR instances"
+msgstr "Number of OCR instances"
 
 #: src\ui\settingdialog.cpp:124
-msgid "OCR Setting"
-msgstr "OCR Setting"
+msgid "OCR Settings"
+msgstr "OCR Settings"
 
 #: src\ui\mainframe.cpp:231
-msgid "Please stop merging image to exit."
-msgstr "Please stop merging image to exit."
+msgid "Please stop combining images before exiting."
+msgstr "Please stop combining images before exiting."
 
 #: src\ui\mainframe.cpp:64 src\ui\previewframe.cpp:14
 msgid "Preview"
@@ -207,12 +209,12 @@ msgid "Screenshot"
 msgstr "Screenshot"
 
 #: src\ui\settingdialog.cpp:270
-msgid "Select screenshot save location"
-msgstr "Select screenshot save location"
+msgid "Select the screenshot save location"
+msgstr "Select the screenshot save location"
 
 #: src\ui\mainframe.cpp:67 src\ui\settingdialog.cpp:21
-msgid "Setting"
-msgstr "Setting"
+msgid "Settings"
+msgstr "Settings"
 
 #: src\ui\checkupdatedialog.cpp:45
 msgid "Skip"
@@ -227,8 +229,8 @@ msgid "Stop"
 msgstr "Stop"
 
 #: src\ui\mainframe.cpp:318 src\ui\mainframe.cpp:322
-msgid "Stop merge."
-msgstr "Stop merge."
+msgid "Stop combining images."
+msgstr "Stop combining images."
 
 #: src\ui\settingdialog.cpp:94
 msgid "System Language"
@@ -239,8 +241,8 @@ msgid "Theme"
 msgstr "Theme"
 
 #: src\ui\mainframe.cpp:78
-msgid "Training Umamusume"
-msgstr "Training Umamusume"
+msgid "Umamusume in training"
+msgstr "Umamusume in training"
 
 #: src\version.h:11 src\ui\mainframe.cpp:277 src\ui\mainframe.cpp:283
 #: src\ui\settingdialog.cpp:260 src\ui\settingdialog.cpp:265
@@ -268,18 +270,18 @@ msgid "Window Font"
 msgstr "Window Font"
 
 #: src\ui\settingdialog.cpp:151
-msgid "Windows 10 (above 1903)"
-msgstr "Windows 10 (above 1903)"
+msgid "Windows 10 (version 1903 or later)"
+msgstr "Windows 10 (version 1903 or later)"
 
 #: src\ui\settingdialog.cpp:195
-msgid "Write debug log in output.log"
-msgstr "Write debug log in output.log"
+msgid "Write the debug log to output.log"
+msgstr "Write the debug log to output.log"
 
 #: src\ui\mainframe.cpp:532
 #, c-format
-msgid "umamusume: %dx%d"
-msgstr "umamusume: %dx%d"
+msgid "Umamusume: %dx%d"
+msgstr "Umamusume: %dx%d"
 
 #: src\ui\mainframe.cpp:134 src\ui\mainframe.cpp:535
-msgid "umamusume: Not detected"
-msgstr "umamusume: Not detected"
+msgid "Umamusume: Not detected"
+msgstr "Umamusume: Not detected"

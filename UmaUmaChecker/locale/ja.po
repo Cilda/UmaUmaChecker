@@ -13,12 +13,12 @@ msgstr ""
 "X-Generator: Poedit 3.4\n"
 
 #: src\ui\settingdialog.cpp:137
-msgid "*Need to restart application."
+msgid "*The application must be restarted."
 msgstr "※再起動が必要です。"
 
 #: src\ui\checkupdatedialog.cpp:30
 #, c-format
-msgid "<h1>Available update %s</h1><h2>Update history</h2>"
+msgid "<h1>Update %s is available</h1><h2>Update history</h2>"
 msgstr "<h1>%s の更新が利用可能です。</h1><h2>更新履歴</h2>"
 
 #: src\ui\mainframe.cpp:70
@@ -29,12 +29,20 @@ msgstr "About"
 msgid "About UmaUmaChecker"
 msgstr "ウマウマチェッカーについて"
 
+#: src\ui\settingdialog.cpp:95
+msgid "Character name [Title]"
+msgstr "キャラ名［二つ名］"
+
+#: src\ui\settingdialog.cpp:94
+msgid "[Title] Character name"
+msgstr "［二つ名］キャラ名"
+
 #: src\ui\mainframe.cpp:224
 msgid "Always on top"
 msgstr "常に手前に表示"
 
 #: src\ui\settingdialog.cpp:309
-msgid "Apply after restart."
+msgid "Changes will take effect after restarting."
 msgstr "再起動後に適用されます。"
 
 #: src\ui\settingdialog.cpp:150
@@ -49,32 +57,34 @@ msgstr "参照"
 msgid "Cancel"
 msgstr "キャンセル"
 
+#: src\ui\settingdialog.cpp:92
+msgid "Character name display order"
+msgstr "キャラ名の表示順"
+
 #: src\ui\settingdialog.cpp:146
 msgid "Capture Type"
 msgstr "キャプチャタイプ"
 
 #: src\ui\mainframe.cpp:57
-msgid ""
-"Capture Umamusume window.\n"
-"Click the right button to open save location."
+msgid "Capture the Umamusume window.\nRight-click to open the save location."
 msgstr ""
 "ウマ娘をキャプチャします。\n"
 "右クリックすると保存先が開きます。"
 
 #: src\ui\settingdialog.cpp:196
-msgid "Capture screen if event is not recognized"
+msgid "Capture the screen if an event is not recognized"
 msgstr "イベントが認識されなかった場合に画面をキャプチャする"
 
 #: src\ui\aboutdialog.cpp:68
-msgid "Check Update"
+msgid "Check for Updates"
 msgstr "アップデートを確認"
 
 #: src\ui\mainframe.cpp:97
-msgid "Choise"
+msgid "Choices"
 msgstr "選択肢"
 
 #: src\ui\aboutdialog.cpp:45
-msgid "Contain the following libraries:"
+msgid "Contains the following libraries:"
 msgstr "以下のライブラリが含まれます:"
 
 #: src\ui\settingdialog.cpp:88
@@ -94,7 +104,7 @@ msgid "Enable Status Bar"
 msgstr "ステータスバーを有効にする"
 
 #: src\ui\settingdialog.cpp:117
-msgid "Enable auto start on startup"
+msgid "Start automatically on launch"
 msgstr "起動時に自動スタート"
 
 #: src\ui\mainframe.cpp:231
@@ -110,19 +120,19 @@ msgid "Failed to capture."
 msgstr "キャプチャに失敗しました。"
 
 #: src\data\eventlibrary.cpp:57
-msgid "Failed to load Scenario Event Data."
+msgid "Failed to load scenario event data."
 msgstr "シナリオイベントデータのロードに失敗しました。"
 
 #: src\data\eventlibrary.cpp:61
-msgid "Failed to load Skill Data."
+msgid "Failed to load skill data."
 msgstr "スキルデータのロードに失敗しました。"
 
 #: src\data\eventlibrary.cpp:49
-msgid "Failed to load SupportCard Event Data."
+msgid "Failed to load support card event data."
 msgstr "サポートカードイベントデータのロードに失敗しました。"
 
 #: src\data\eventlibrary.cpp:53
-msgid "Failed to load Umamusume Event Data."
+msgid "Failed to load Umamusume event data."
 msgstr "ウマ娘イベントデータの読み込みに失敗しました。"
 
 #: src\ui\mainframe.cpp:277
@@ -138,14 +148,11 @@ msgid "General"
 msgstr "一般"
 
 #: src\ui\settingdialog.cpp:106
-msgid "Hide \"no choise\" event"
+msgid "Hide events with no choices"
 msgstr "「選択肢なし」のイベントを表示しない"
 
 #: src\ui\settingdialog.cpp:141
-msgid ""
-"Increase the value then CPU usage and Memory increase.\n"
-"Decrease the value then CPU usage and Memory decrease but be slowly "
-"recognize event."
+msgid "Increasing this value increases CPU and memory usage.\nDecreasing it reduces CPU and memory usage but slows event recognition."
 msgstr ""
 "値を大きくするとCPU使用率とメモリが増えます。\n"
 "値を小さくするとCPU使用率とメモリは少なくなりますがイベント識別が遅"
@@ -164,35 +171,35 @@ msgid "Location"
 msgstr "場所"
 
 #: src\ui\settingdialog.cpp:78
-msgid "Max number of effect line"
+msgid "Maximum number of effect lines"
 msgstr "最大効果行数"
 
 #: src\ui\mainframe.cpp:61 src\ui\mainframe.cpp:331
-msgid "Merge umamusume skill tab as an image."
+msgid "Combine the Umamusume skill tab into a single image."
 msgstr "ウマ娘のスキルタブを一つの画像として結合します。"
 
 #: src\ui\settingdialog.cpp:265
-msgid "No available update."
+msgid "No updates are available."
 msgstr "更新はありません。"
 
 #: src\ui\mainframe.cpp:283 src\ui\mainframe.cpp:297
-msgid "Not found Umamusume window."
+msgid "The Umamusume window was not found."
 msgstr "ウマ娘のウィンドウが見つかりませんでした。"
 
 #: src\ui\settingdialog.cpp:114
-msgid "Notice on startup if there is available update"
+msgid "Notify on startup when an update is available"
 msgstr "アップデートが利用可能な場合、起動時に通知を行う"
 
 #: src\ui\settingdialog.cpp:128
-msgid "Number of OCR"
+msgid "Number of OCR instances"
 msgstr "OCR数"
 
 #: src\ui\settingdialog.cpp:124
-msgid "OCR Setting"
+msgid "OCR Settings"
 msgstr "OCR設定"
 
 #: src\ui\mainframe.cpp:231
-msgid "Please stop merging image to exit."
+msgid "Please stop combining images before exiting."
 msgstr "終了するためには結合を停止してください。"
 
 #: src\ui\mainframe.cpp:64 src\ui\previewframe.cpp:14
@@ -208,11 +215,11 @@ msgid "Screenshot"
 msgstr "スクリーンショット"
 
 #: src\ui\settingdialog.cpp:270
-msgid "Select screenshot save location"
+msgid "Select the screenshot save location"
 msgstr "スクリーンショット保存先を指定"
 
 #: src\ui\mainframe.cpp:67 src\ui\settingdialog.cpp:21
-msgid "Setting"
+msgid "Settings"
 msgstr "設定"
 
 #: src\ui\checkupdatedialog.cpp:45
@@ -228,7 +235,7 @@ msgid "Stop"
 msgstr "ストップ"
 
 #: src\ui\mainframe.cpp:318 src\ui\mainframe.cpp:322
-msgid "Stop merge."
+msgid "Stop combining images."
 msgstr "結合を停止。"
 
 #: src\ui\settingdialog.cpp:94
@@ -240,7 +247,7 @@ msgid "Theme"
 msgstr "テーマ"
 
 #: src\ui\mainframe.cpp:78
-msgid "Training Umamusume"
+msgid "Umamusume in training"
 msgstr "育成ウマ娘"
 
 #: src\version.h:11 src\ui\mainframe.cpp:277 src\ui\mainframe.cpp:283
@@ -269,18 +276,18 @@ msgid "Window Font"
 msgstr "ウィンドウのフォント"
 
 #: src\ui\settingdialog.cpp:151
-msgid "Windows 10 (above 1903)"
+msgid "Windows 10 (version 1903 or later)"
 msgstr "Windows 10 (1903以降)"
 
 #: src\ui\settingdialog.cpp:195
-msgid "Write debug log in output.log"
+msgid "Write the debug log to output.log"
 msgstr "デバッグログをoutput.logに出力する"
 
 #: src\ui\mainframe.cpp:532
 #, c-format
-msgid "umamusume: %dx%d"
+msgid "Umamusume: %dx%d"
 msgstr "ウマ娘: %dx%d"
 
 #: src\ui\mainframe.cpp:134 src\ui\mainframe.cpp:535
-msgid "umamusume: Not detected"
+msgid "Umamusume: Not detected"
 msgstr "ウマ娘: 未検出"

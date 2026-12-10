@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <vector>
 #include <memory>
 #include <unordered_map>
@@ -14,6 +15,13 @@ namespace simstring {
 class EventData : public BaseData
 {
 public:
+	struct RootGroup {
+		std::wstring Name;
+		std::vector<std::shared_ptr<EventRoot>> Roots;
+	};
+
+	const std::vector<RootGroup>& GetGroups() const { return RootGroups; }
+
 	EventData();
 	~EventData();
 
@@ -34,6 +42,7 @@ private:
 
 private:
 	std::vector<std::shared_ptr<EventRoot>> EventRoots;
+	std::vector<RootGroup> RootGroups;
 	std::unordered_map<std::wstring, std::shared_ptr<EventSource>> EventMap;
 	std::unordered_map<std::wstring, std::shared_ptr<EventSource>> OptionMap;
 	std::unordered_map<std::wstring, std::shared_ptr<EventRoot>> NameMap;

@@ -16,8 +16,8 @@
 #include "System/SystemUsage.h"
 #include "Utils/utility.h"
 
-#include "SettingDialog.h"
-#include "AboutDialog.h"
+#include "UI/Dialogs/SettingDialog.h"
+#include "UI/Dialogs/AboutDialog.h"
 #include "GrandLiveMusicListFrame.h"
 #include "DebugFrame.h"
 #include "DebugImageCombineFrame.h"
@@ -57,17 +57,17 @@ MainFrame::MainFrame(wxWindow* parent, const wxPoint& pos, const wxSize& size, l
 		bSizerButtons->Add(m_toggleBtnStart, 0, wxALL, 5);
 
 		m_buttonScreenshot = new ThemedButtonWrapper<wxBitmapButton>(this, wxID_ANY, wxIcon(wxT("ScreenShot"), wxBITMAP_TYPE_ICO_RESOURCE, 16, 16));
-		m_buttonScreenshot->SetToolTip(_("Capture Umamusume window.\nClick the right button to open save location."));
+		m_buttonScreenshot->SetToolTip(_("Capture the Umamusume window.\nRight-click to open the save location."));
 		bSizerButtons->Add(m_buttonScreenshot, wxSizerFlags().Proportion(0).Border(wxALL & ~wxRIGHT, 5));
 
 		m_buttonCombine = new ThemedButtonWrapper<wxBitmapButton>(this, wxID_ANY, wxIcon(wxT("StartRecord"), wxBITMAP_TYPE_ICO_RESOURCE, 16, 16));
-		m_buttonCombine->SetToolTip(_("Merge umamusume skill tab as an image."));
+		m_buttonCombine->SetToolTip(_("Combine the Umamusume skill tab into a single image."));
 		bSizerButtons->Add(m_buttonCombine, wxSizerFlags().Proportion(0).Border(wxALL & ~wxLEFT, 5));
 
 		m_buttonPreview = new ThemedButtonWrapper<wxButton>(this, wxID_ANY, _("Preview"), wxDefaultPosition, wxDefaultSize, 0);
 		bSizerButtons->Add(m_buttonPreview, wxSizerFlags().Proportion(0).Border(wxALL, 5));
 
-		m_buttonSetting = new ThemedButtonWrapper<wxButton>(this, wxID_ANY, _("Setting"), wxDefaultPosition, wxDefaultSize, 0);
+		m_buttonSetting = new ThemedButtonWrapper<wxButton>(this, wxID_ANY, _("Settings"), wxDefaultPosition, wxDefaultSize, 0);
 		bSizerButtons->Add(m_buttonSetting, wxSizerFlags().Proportion(0).Border(wxALL, 5));
 
 		m_buttonAbout = new ThemedButtonWrapper<wxButton>(this, wxID_ANY, _("About"), wxDefaultPosition, wxDefaultSize, 0);
@@ -78,11 +78,11 @@ MainFrame::MainFrame(wxWindow* parent, const wxPoint& pos, const wxSize& size, l
 	wxFlexGridSizer* sizerEventInfo = new wxFlexGridSizer(2, 2, 9, 9);
 	{
 		// 育成ウマ娘
-		m_staticTextCharaName = new ThemedWrapper<wxStaticText>(this, wxID_ANY, _("Training Umamusume"));
+		m_staticTextCharaName = new ThemedWrapper<wxStaticText>(this, wxID_ANY, _("Umamusume in training"));
 		m_staticTextCharaName->Wrap(-1);
 		sizerEventInfo->Add(m_staticTextCharaName, 0, wxALIGN_CENTER_VERTICAL);
 
-		m_comboBoxUma = new ThemedComboBoxWrapper<wxComboBox>(this, wxID_ANY);
+		m_comboBoxUma = new ThemedComboBoxWrapper<DisabledComboBox>(this, wxID_ANY);
 		sizerEventInfo->Add(m_comboBoxUma, 1, wxEXPAND);
 
 		// イベント名
@@ -97,7 +97,7 @@ MainFrame::MainFrame(wxWindow* parent, const wxPoint& pos, const wxSize& size, l
 	bSizerTop->Add(sizerEventInfo, wxSizerFlags().Proportion(0).Expand().Border(wxLEFT | wxRIGHT, 15));
 
 	// 選択肢
-	wxStaticBoxSizer* sbSizerOptions = new wxStaticBoxSizer(new ThemedWrapper<wxStaticBox>(this, wxID_ANY, _("Choise")), wxVERTICAL);
+	wxStaticBoxSizer* sbSizerOptions = new wxStaticBoxSizer(new ThemedWrapper<wxStaticBox>(this, wxID_ANY, _("Choices")), wxVERTICAL);
 	{
 		std::vector<wxColour> bgColors = {
 			wxColour(200, 255, 150),
@@ -140,7 +140,7 @@ MainFrame::MainFrame(wxWindow* parent, const wxPoint& pos, const wxSize& size, l
 	m_statusBar->SetFieldsCount(3, widths);
 	m_statusBar->PushStatusText(wxT("CPU: 100.0%"), 0);
 	m_statusBar->PushStatusText(wxT("MEM: 0.0 MB"), 1);
-	m_statusBar->PushStatusText(_("umamusume: Not detected"), 2);
+	m_statusBar->PushStatusText(_("Umamusume: Not detected"), 2);
 	if (!config->IsShowStatusBar) m_statusBar->Hide();
 	this->SetStatusBar(m_statusBar);
 
@@ -239,7 +239,7 @@ void MainFrame::AddToSystemMenu()
 void MainFrame::OnClose(wxCloseEvent& event)
 {
 	if (m_combineThread && m_combineThread->IsRunning()) {
-		wxMessageBox(_("Please stop merging image to exit."), _("Error"), wxICON_ERROR);
+		wxMessageBox(_("Please stop combining images before exiting."), _("Error"), wxICON_ERROR);
 		return;
 	}
 
@@ -296,7 +296,7 @@ void MainFrame::OnClickScreenShot(wxCommandEvent& event)
 		delete image;
 	}
 	else {
-		wxMessageBox(_("Not found Umamusume window."), _("UmaUmaChecker"), wxICON_ERROR);
+		wxMessageBox(_("The Umamusume window was not found."), _("UmaUmaChecker"), wxICON_ERROR);
 	}
 }
 
@@ -310,7 +310,7 @@ void MainFrame::OnRightClickScreenShot(wxMouseEvent& event)
 void MainFrame::OnClickCombine(wxCommandEvent& event)
 {
 	if (!UmaWindowCapture::GetUmaWindow()) {
-		wxMessageBox(_("Not found Umamusume window."), app_name, wxICON_ERROR);
+		wxMessageBox(_("The Umamusume window was not found."), app_name, wxICON_ERROR);
 		return;
 	}
 
@@ -347,6 +347,10 @@ void MainFrame::OnClickPreview(wxCommandEvent& event)
 void MainFrame::OnClickSetting(wxCommandEvent& event)
 {
 	Config* config = Config::GetInstance();
+	const bool characterNameAfterAlias = config->CharacterNameAfterAlias;
+	const wxString selectedCharacterText = m_comboBoxUma->GetValue();
+	const std::wstring selectedCharacter = GetTrainingCharacterName(selectedCharacterText.ToStdWstring());
+
 	SettingDialog frame(this, config);
 	if (frame.ShowModal() == 1) {
 		if (!config->IsShowStatusBar) {
@@ -388,24 +392,38 @@ void MainFrame::OnClickSetting(wxCommandEvent& event)
 		Refresh();
 
 		this->SetSizeHints(wxSize(-1, this->GetSize().y), wxSize(-1, this->GetSize().y));
+
+		if (characterNameAfterAlias != config->CharacterNameAfterAlias) {
+			m_comboBoxUma->Clear();
+			SetTrainingCharaComboBox();
+			if (!selectedCharacter.empty()) {
+				m_comboBoxUma->SetStringSelection(GetTrainingCharacterDisplayName(selectedCharacter));
+				umaMgr->SetTrainingCharacter(selectedCharacter);
+			}
+			else {
+				m_comboBoxUma->SetValue(selectedCharacterText);
+			}
+		}
 	}
 
 	if (frame.IsUpdated()) {
-		wxString Selected = m_comboBoxUma->GetStringSelection();
+		const std::wstring selectedCharacter = GetTrainingCharacterName(m_comboBoxUma->GetStringSelection().ToStdWstring());
 		m_comboBoxUma->Clear();
 		umaMgr->Reload();
 		SetTrainingCharaComboBox();
 
-		if (!Selected.empty()) {
-			if (umaMgr->SetTrainingCharacter(Selected.ToStdWstring()))
-				m_comboBoxUma->SetStringSelection(Selected);
+		if (!selectedCharacter.empty()) {
+			if (umaMgr->SetTrainingCharacter(selectedCharacter)) {
+				m_comboBoxUma->SetStringSelection(GetTrainingCharacterDisplayName(selectedCharacter));
+			}
 		}
 	}
 }
 
 void MainFrame::OnSelectedUma(wxCommandEvent& event)
 {
-	if (!umaMgr->SetTrainingCharacter(m_comboBoxUma->GetValue().wc_str())) {
+	const std::wstring name = GetTrainingCharacterName(m_comboBoxUma->GetValue().ToStdWstring());
+	if (!umaMgr->SetTrainingCharacter(name)) {
 		//m_comboBoxUma->SetSelection(-1);
 	}
 }
@@ -432,8 +450,9 @@ void MainFrame::OnUmaThreadEvent(wxThreadEvent& event)
 	else if (event.GetId() == 2) {
 		LOG_INFO << L"Recognized Training Character: " << event.GetString();
 
-		m_comboBoxUma->SetStringSelection(event.GetString());
-		umaMgr->SetTrainingCharacter(event.GetString().ToStdWstring());
+		const std::wstring name = event.GetString().ToStdWstring();
+		m_comboBoxUma->SetStringSelection(GetTrainingCharacterDisplayName(name));
+		umaMgr->SetTrainingCharacter(name);
 	}
 }
 
@@ -518,10 +537,10 @@ void MainFrame::OnTimer(wxTimerEvent& event)
 
 	if (UmaWindowCapture::GetUmaWindow()) {
 		::GetClientRect(UmaWindowCapture::GetUmaWindow(), &rc);
-		m_statusBar->SetStatusText(wxString::Format(_("umamusume: %dx%d"), rc.right, rc.bottom), 2);
+		m_statusBar->SetStatusText(wxString::Format(_("Umamusume: %dx%d"), rc.right, rc.bottom), 2);
 	}
 	else {
-		m_statusBar->SetStatusText(_("umamusume: Not detected"), 2);
+		m_statusBar->SetStatusText(_("Umamusume: Not detected"), 2);
 	}
 }
 
@@ -550,7 +569,7 @@ void MainFrame::OnCombineThreadCompleted(wxThreadEvent& event)
 	}
 
 	m_buttonCombine->SetBitmap(wxIcon(wxT("StartRecord"), wxBITMAP_TYPE_ICO_RESOURCE, 16, 16));
-	m_buttonCombine->SetToolTip(_("Merge umamusume skill tab as an image."));
+	m_buttonCombine->SetToolTip(_("Combine the Umamusume skill tab into a single image."));
 
 	if (!event.GetString().empty()) {
 		wxMessageBox(event.GetString(), app_name, wxICON_ERROR);
@@ -560,13 +579,13 @@ void MainFrame::OnCombineThreadCompleted(wxThreadEvent& event)
 void MainFrame::OnCombineThreadStarted(wxThreadEvent& event)
 {
 	m_buttonCombine->SetBitmap(wxIcon(wxT("StopRecord"), wxBITMAP_TYPE_ICO_RESOURCE, 16, 16));
-	m_buttonCombine->SetToolTip(_("Stop merge."));
+	m_buttonCombine->SetToolTip(_("Stop combining images."));
 }
 
 void MainFrame::OnCombineThredWait(wxThreadEvent& event)
 {
 	m_buttonCombine->SetBitmap(wxIcon(wxT("WaitRecord"), wxBITMAP_TYPE_ICO_RESOURCE, 16, 16));
-	m_buttonCombine->SetToolTip(_("Stop merge."));
+	m_buttonCombine->SetToolTip(_("Stop combining images."));
 }
 
 void MainFrame::OnComboTextUpdate(wxCommandEvent& event)
@@ -585,8 +604,9 @@ void MainFrame::OnComboTextUpdate(wxCommandEvent& event)
 
 		m_comboPopup->ClearList();
 		for (auto& chara : umaMgr->GetCharacters()) {
-			if (chara->Name.find(value) != std::wstring::npos) {
-				m_comboPopup->AddString(chara->Name);
+			const std::wstring displayName = GetTrainingCharacterDisplayName(chara->Name);
+			if (displayName.find(value.ToStdWstring()) != std::wstring::npos) {
+				m_comboPopup->AddString(displayName);
 			}
 		}
 	}
@@ -599,7 +619,7 @@ void MainFrame::OnSelectedListBoxItem(wxCommandEvent& event)
 {
 	wxString name = event.GetString();
 	m_comboBoxUma->SetStringSelection(name);
-	umaMgr->SetTrainingCharacter(m_comboBoxUma->GetValue().wc_str());
+	umaMgr->SetTrainingCharacter(GetTrainingCharacterName(m_comboBoxUma->GetValue().ToStdWstring()));
 }
 
 void MainFrame::OnComboKeyDown(wxKeyEvent& event)
@@ -620,8 +640,9 @@ void MainFrame::OnComboKeyDown(wxKeyEvent& event)
 		else if (event.m_keyCode == WXK_DOWN) {
 			int index = m_comboPopup->m_listBox->GetSelection();
 			if (index != wxNOT_FOUND) {
-				if (index + 1 < m_comboPopup->m_listBox->GetCount()) {
-					m_comboPopup->m_listBox->SetSelection(index + 1);
+				const unsigned int nextIndex = static_cast<unsigned int>(index) + 1;
+				if (nextIndex < m_comboPopup->m_listBox->GetCount()) {
+					m_comboPopup->m_listBox->SetSelection(static_cast<int>(nextIndex));
 				}
 			}
 			else {
@@ -633,8 +654,8 @@ void MainFrame::OnComboKeyDown(wxKeyEvent& event)
 			int index = m_comboPopup->m_listBox->GetSelection();
 			if (index != wxNOT_FOUND) {
 				wxString value = m_comboPopup->m_listBox->GetStringSelection();
-				m_comboBoxUma->SetStringSelection(value.ToStdWstring());
-				umaMgr->SetTrainingCharacter(value.ToStdWstring());
+				m_comboBoxUma->SetStringSelection(value);
+				umaMgr->SetTrainingCharacter(GetTrainingCharacterName(value.ToStdWstring()));
 				m_comboPopup->Dismiss();
 				return;
 			}
@@ -769,10 +790,36 @@ void MainFrame::ChangeTheme()
 
 void MainFrame::SetTrainingCharaComboBox()
 {
-	auto& characters = umaMgr->GetCharacters();
-	for (auto itr = characters.begin(); itr != characters.end(); itr++) {
-		m_comboBoxUma->Append((*itr)->Name);
+	for (const auto& group : umaMgr->GetCharacterGroups()) {
+		const int groupIndex = m_comboBoxUma->Append(std::wstring(L"☆") + group.Name);
+		if (groupIndex != wxNOT_FOUND) {
+			m_comboBoxUma->EnableItem(static_cast<unsigned int>(groupIndex), false);
+		}
+		for (const auto& character : group.Roots) {
+			m_comboBoxUma->Append(GetTrainingCharacterDisplayName(character->Name));
+		}
 	}
+}
+
+std::wstring MainFrame::GetTrainingCharacterDisplayName(const std::wstring& name) const
+{
+	if (!Config::GetInstance()->CharacterNameAfterAlias || name.empty() || name.front() != L'［') return name;
+
+	const size_t aliasEnd = name.find(L'］');
+	if (aliasEnd == std::wstring::npos || aliasEnd == 1 || aliasEnd + 1 >= name.size()) return name;
+
+	return name.substr(aliasEnd + 1) + name.substr(0, aliasEnd + 1);
+}
+
+std::wstring MainFrame::GetTrainingCharacterName(const std::wstring& displayName) const
+{
+	for (const auto& character : umaMgr->GetCharacters()) {
+		if (character->Name == displayName || GetTrainingCharacterDisplayName(character->Name) == displayName) {
+			return character->Name;
+		}
+	}
+
+	return L"";
 }
 
 void MainFrame::SetFontAllChildren(wxWindow* parent, const wxFont& font)

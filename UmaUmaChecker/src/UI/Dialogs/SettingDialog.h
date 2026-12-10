@@ -11,7 +11,7 @@
 #include <wx/fontpicker.h>
 #include <wx/spinctrl.h>
 #include <wx/combobox.h>
-#include "FontComboBox.h"
+#include "UI/Controls/FontComboBox.h"
 
 #include "UI/Theme/ThemeWrapper.h"
 
@@ -52,6 +52,7 @@ private:
 	wxSpinCtrl* m_spinCtrlMaxLine;
 	wxComboBox* m_comboOcrPoolSize;
 	wxComboBox* m_comboTheme;
+	wxComboBox* m_comboCharacterNameOrder;
 	wxComboBox* m_comboLanguage;
 	FontComboBox* m_comboFontList;
 	wxComboBox* m_comboFontSizeList;

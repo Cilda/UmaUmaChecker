@@ -26,9 +26,23 @@ bool EventData::Load(const std::wstring& path, bool sort)
 
 	try {
 		json skills = json::parse(stream);
+		const auto compareRoots = [](const std::shared_ptr<EventRoot>& a, const std::shared_ptr<EventRoot>& b) {
+			std::wregex regex(L"^［(.+?)］(.+?)$");
+			std::wcmatch m1, m2;
 
-		for (auto& cards : skills.items().begin().value()) {
-			for (auto& card : cards.items()) {
+			std::regex_search(a->Name.c_str(), m1, regex);
+			std::regex_search(b->Name.c_str(), m2, regex);
+
+			int comp = m1[2].str().compare(m2[2].str());
+
+			return comp != 0 ? comp < 0 : m1[1].str() < m2[1].str();
+		};
+
+		for (auto& group : skills.items().begin().value().items()) {
+			RootGroup rootGroup;
+			rootGroup.Name = utility::from_u8string(group.key());
+
+			for (auto& card : group.value().items()) {
 				auto name = card.key();
 				auto events = card.value()["Events"];
 				std::shared_ptr<EventRoot> skill(new EventRoot());
@@ -73,23 +87,17 @@ bool EventData::Load(const std::wstring& path, bool sort)
 				}
 
 				EventRoots.push_back(skill);
+				rootGroup.Roots.push_back(skill);
 
 				NameMap[skill->Name] = skill;
 			}
+
+			if (sort) std::sort(rootGroup.Roots.begin(), rootGroup.Roots.end(), compareRoots);
+			RootGroups.push_back(rootGroup);
 		}
 
 		if (sort) {
-			std::sort(EventRoots.begin(), EventRoots.end(), [](std::shared_ptr<EventRoot> a, std::shared_ptr<EventRoot> b) {
-				std::wregex regex(L"^［(.+?)］(.+?)$");
-				std::wcmatch m1, m2;
-
-				std::regex_search(a->Name.c_str(), m1, regex);
-				std::regex_search(b->Name.c_str(), m2, regex);
-
-				int comp = m1[2].str().compare(m2[2].str());
-
-				return comp != 0 ? comp < 0 : m1[1].str() < m2[1].str();
-			});
+			std::sort(EventRoots.begin(), EventRoots.end(), compareRoots);
 		}
 	}
 	catch (json::exception& ex) {

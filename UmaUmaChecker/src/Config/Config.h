@@ -44,5 +44,6 @@ public:
 	bool AlwaysOnTop;
 	RecognizerConfig Recognizer;
 	SkillImageCombinerConfig SkillImageCombiner;
+	bool CharacterNameAfterAlias;
 };
 

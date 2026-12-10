@@ -12,7 +12,7 @@
 
 #include "Log/Log.h"
 
-#include "UI/CheckUpdateDialog.h"
+#include "UI/Dialogs/CheckUpdateDialog.h"
 
 UpdateManager::UpdateManager()
 {
