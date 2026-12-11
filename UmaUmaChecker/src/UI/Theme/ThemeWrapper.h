@@ -1,8 +1,5 @@
 #pragma once
 
-#include <wx/window.h>
-#include <wx/brush.h>
-#include <wx/button.h>
 #include <wx/dcclient.h>
 #include <vssym32.h>
 #include <dwmapi.h>
@@ -11,7 +8,15 @@
 #include "DarkThemeRenderer.h"
 
 
-template<class WindowBase>
+class wxWindow;
+class wxAnyButton;
+class wxComboBox;
+class wxOwnerDrawnComboBox;
+class wxTextCtrl;
+class wxListBox;
+
+
+template<class WindowBase, std::enable_if_t<std::is_base_of<wxWindow, WindowBase>::value, std::nullptr_t> = nullptr>
 class ThemedWindowWrapper : public WindowBase
 {
 public:
@@ -43,7 +48,7 @@ private:
 	ThemeChangedNotify observer;
 };
 
-template<class WindowBase>
+template<class WindowBase, std::enable_if_t<std::is_base_of<wxWindow, WindowBase>::value, std::nullptr_t> = nullptr>
 class ThemedWrapper final : public WindowBase
 {
 public:
@@ -67,7 +72,7 @@ private:
 	ThemeChangedNotify observer;
 };
 
-template<class ButtonBase>
+template<class ButtonBase, std::enable_if_t<std::is_base_of<wxAnyButton, ButtonBase>::value, std::nullptr_t> = nullptr>
 class ThemedButtonWrapper final : public ButtonBase
 {
 public:
@@ -160,7 +165,7 @@ private:
 	ThemeChangedNotify observer;
 };
 
-template<class ComboBoxBase>
+template<class ComboBoxBase, std::enable_if_t<std::is_base_of<wxComboBox, ComboBoxBase>::value || std::is_base_of<wxOwnerDrawnComboBox, ComboBoxBase>::value, std::nullptr_t> = nullptr>
 class ThemedComboBoxWrapper final : public ComboBoxBase
 {
 public:
@@ -193,7 +198,7 @@ private:
 	ThemeChangedNotify observer;
 };
 
-template<class TextCtrlBase>
+template<class TextCtrlBase, std::enable_if_t<std::is_base_of<wxTextCtrl, TextCtrlBase>::value, std::nullptr_t> = nullptr>
 class ThemedEditWrapper final : public TextCtrlBase
 {
 public:
@@ -228,7 +233,7 @@ private:
 	ThemeChangedNotify observer;
 };
 
-template<class wxListBoxBase>
+template<class wxListBoxBase, std::enable_if_t<std::is_base_of<wxListBox, wxListBoxBase>::value, std::nullptr_t> = nullptr>
 class ThemedListBoxWrapper final : public wxListBoxBase
 {
 public:
